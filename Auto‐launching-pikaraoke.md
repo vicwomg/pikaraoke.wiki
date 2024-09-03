@@ -6,25 +6,18 @@ Note that this may conflict with other python packages, so is best suited for a 
 pip install pikaraoke --break-system-packages
 ```
 
-# Set up a pikaraoke.service 
-
-`pi@pikaraoke:~ $ nano /etc/systemd/system/pikaraoke.service`
-
-Add:
+# Set up a pikaraoke autolaunch
 
 ```
-[Unit]
-Description=pikaraoke
-After=multi-user.target
+mkdir /home/pi/.config/autostart
+nano /home/pi/.config/autostart/pikaraoke.desktop
+```
 
-[Service]
-WorkingDirectory=/home/pi/
-Type=simple
-ExecStart=/home/pi/.local/bin/pikaraoke --headless --youtubedl-path /home/pi/.local/bin/yt-dlp --download-path /home/pi/pikaraoke-songs
-User=pi
-Group=pi
-Environment="PYTHONPATH=$PYTHONPATH:/home/pi/.local/lib/python3.11/site-packages"
+If you installed pikaraoke globally with pip, setting the contents of that file to this should work:
 
-[Install]
-WantedBy=multi-user.target
+```
+[Desktop Entry]
+Type=Application
+Name=Pikaraoke
+Exec=/home/pi/.local/bin/pikaraoke
 ```
