@@ -8,6 +8,8 @@ pip install pikaraoke --break-system-packages
 
 # Set up a pikaraoke autolaunch
 
+## Raspberry Pi
+
 ```
 mkdir /home/pi/.config/autostart
 nano /home/pi/.config/autostart/pikaraoke.desktop
@@ -21,3 +23,11 @@ Type=Application
 Name=Pikaraoke
 Exec=/home/pi/.local/bin/pikaraoke
 ```
+
+## OSX
+
+// todo
+
+## Windows
+
+// todo
