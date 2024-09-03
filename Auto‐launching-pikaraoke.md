@@ -21,7 +21,7 @@ If you installed pikaraoke globally with pip, setting the contents of that file 
 [Desktop Entry]
 Type=Application
 Name=Pikaraoke
-Exec=/home/pi/.local/bin/pikaraoke
+Exec=/home/pi/.local/bin/pikaraoke --youtubedl-path /home/pi/.local/bin/yt-dlp
 ```
 
 Restart and it should auto-launch on your next boot.
