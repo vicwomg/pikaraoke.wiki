@@ -24,6 +24,12 @@ Name=Pikaraoke
 Exec=/home/pi/.local/bin/pikaraoke
 ```
 
+Restart and it should auto-launch on your next boot.
+
+If you want to kill the pikaraoke process, you can do so from the PiKaraoke Web UI under: `Info > Quit pikaraoke`. Or you can ssh in and run `sudo killall python` or something similar.
+
+Note that if your wifi/network is inactive pikaraoke will error out 10 seconds after being launched. This is to prevent the app from hijacking your ability to login to repair the connection.
+
 ## OSX
 
 // todo
