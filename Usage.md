@@ -2,6 +2,8 @@
 
 `pikaraoke --help`
 
+### Pikaraoke command line options
+
 Here is a snapshot (may not be up to date):
 
 ```
