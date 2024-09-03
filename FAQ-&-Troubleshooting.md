@@ -10,39 +10,6 @@ Note that much of this info is relevant only to Raspberry Pi devices.
 
 You should be able to right-click the speaker icon in the upper right of the desktop of the OS to change the audio output device. If that fails, see the official raspberry pi docs on [changing audio output](https://www.raspberrypi.com/documentation/computers/configuration.html#change-audio-output)
 
-### How to auto-start PiKaraoke (rpi)
-
-This is optional, but you may want to make your raspberry pi a dedicated karaoke device.
-
-```
-mkdir /home/pi/.config/autostart
-nano /home/pi/.config/autostart/pikaraoke.desktop
-```
-
-If you installed pikaraoke globally with pip, this should work:
-
-```
-[Desktop Entry]
-Type=Application
-Name=Pikaraoke
-Exec=pikaraoke
-```
-
-If you installed to a .venv, then you may need to adjust the exec path to the full path of the executable
-
-```
-[Desktop Entry]
-Type=Application
-Name=Pikaraoke
-Exec=/home/pi/.venv/bin/pikaraoke
-```
-
-Restart and it should auto-launch on your next boot.
-
-If you want to kill the pikaraoke process, you can do so from the PiKaraoke Web UI under: `Info > Quit pikaraoke`. Or you can ssh in and run `sudo killall python` or something similar.
-
-Note that if your wifi/network is inactive pikaraoke will error out 10 seconds after being launched. This is to prevent the app from hijacking your ability to login to repair the connection.
-
 ### How to keep the screen from turning off when idle (rpi)
 
 Disable "screen blanking" in `raspi-config`. See this [article](https://www.raspberrypi.com/documentation/computers/configuration.html#display-options)
