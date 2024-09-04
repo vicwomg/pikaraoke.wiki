@@ -1,12 +1,12 @@
-# Set up a pikaraoke autolaunch
-
-## Raspberry Pi
+# Raspberry Pi
 
 ```sh
-# Create an autostart launcher
+## Create an autostart launcher
 mkdir /home/pi/.config/autostart
 touch /home/pi/.config/autostart/pikaraoke.desktop
 ```
+
+## Add an autolaunch script
 
 ### Instructions if pikaraoke is installed globally
 
@@ -57,10 +57,10 @@ If you want to kill the pikaraoke process, you can do so from the PiKaraoke Web 
 
 Note that if your wifi/network is inactive pikaraoke will error out 10 seconds after being launched. This is to prevent the app from hijacking your ability to login to repair the connection.
 
-## OSX
+# OSX
 
 // todo
 
-## Windows
+# Windows
 
 // todo
