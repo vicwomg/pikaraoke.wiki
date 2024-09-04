@@ -21,6 +21,8 @@ Name=Pikaraoke
 Exec=pikaraoke
 ```
 
+Note: you can add additional command line parameters to the Exec command if you wish. Ex: `Exec=pikaraoke -l10 --headless --normalize-audio`
+
 Restart and it should auto-launch on your next boot.
 
 ### Instructions if Pikaraoke is installed in a virtual environment
