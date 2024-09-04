@@ -1,6 +1,6 @@
 # Linux / Raspberry Pi
 
-Start by adding a new autostart launcher
+Start by adding a new autostart launcher. Note that this all assumes /home/pi is your home directory. Change this out as necessary.
 
 ```sh
 ## Create an autostart launcher
