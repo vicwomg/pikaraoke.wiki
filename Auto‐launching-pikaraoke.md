@@ -1,5 +1,7 @@
 # Raspberry Pi
 
+Start by adding a new autostart launcher
+
 ```sh
 ## Create an autostart launcher
 mkdir /home/pi/.config/autostart
