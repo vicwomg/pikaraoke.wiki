@@ -1,21 +1,16 @@
-# Install pikaraoke globally
-
-Note that this may conflict with other python packages, so is best suited for a standalone pikaraoke server:
-
-```
-pip install pikaraoke --break-system-packages
-```
-
 # Set up a pikaraoke autolaunch
 
 ## Raspberry Pi
 
-```
+```sh
+# Create an autostart launcher
 mkdir /home/pi/.config/autostart
-nano /home/pi/.config/autostart/pikaraoke.desktop
+touch /home/pi/.config/autostart/pikaraoke.desktop
 ```
 
-If you installed pikaraoke globally with pip, setting the contents of that file to this should work:
+### Instructions if pikaraoke is installed globally
+
+If you installed pikaraoke globally with pip (ex `pip install pikaraoke --break-system-packages`), edit your `/home/pi/.config/autostart/pikaraoke.desktop` file to include this:
 
 ```
 [Desktop Entry]
@@ -25,6 +20,38 @@ Exec=pikaraoke
 ```
 
 Restart and it should auto-launch on your next boot.
+
+### Instructions if Pikaraoke is installed in a virtual environment
+
+There are some additional steps to activating a virtual env and this cannot be done within a single Exec command. You must create a wrapper script.
+
+```sh
+# Create a pikaraoke wrapper script
+touch /home/pi/launch-pikaraoke-venv.sh
+chmod +x /home/pi/launch-pikaraoke-venv.sh
+nano /home/pi/launch-pikaraoke-venv.sh
+```
+
+Add this to the `/home/pi/launch-pikaraoke-venv.sh` file (assuming your virtual env is located at: `~/.venv`)
+
+```sh
+#!/bin/sh
+source /home/pi/.venv/bin/activate
+pikaraoke
+```
+
+Next, edit your `/home/pi/.config/autostart/pikaraoke.desktop` file to include this:
+
+```
+[Desktop Entry]
+Type=Application
+Name=Pikaraoke
+Exec=/home/pi/launch-pikaraoke-venv.sh
+```
+
+Restart and it should auto-launch on your next boot.
+
+## Other notes
 
 If you want to kill the pikaraoke process, you can do so from the PiKaraoke Web UI under: `Info > Quit pikaraoke`. Or you can ssh in and run `sudo killall python` or something similar.
 
