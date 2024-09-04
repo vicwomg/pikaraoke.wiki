@@ -1,18 +1,18 @@
 # Linux / Raspberry Pi
 
-Start by adding a new autostart launcher. Note that this all assumes `/home/pi` is your home directory. Change this out as necessary.
+Start by adding a new autostart launcher. 
 
 ```sh
 ## Create an autostart launcher
-mkdir /home/pi/.config/autostart
-touch /home/pi/.config/autostart/pikaraoke.desktop
+mkdir ~/.config/autostart
+touch ~/.config/autostart/pikaraoke.desktop
 ```
 
 ## Add an autolaunch script
 
 ### Instructions if pikaraoke is installed globally
 
-If you installed pikaraoke globally with pip (ex `pip install pikaraoke --break-system-packages`), edit your `/home/pi/.config/autostart/pikaraoke.desktop` file to include this:
+If you installed pikaraoke globally with pip (ex `pip install pikaraoke --break-system-packages`), edit your `~/.config/autostart/pikaraoke.desktop` file to include this:
 
 ```
 [Desktop Entry]
@@ -31,12 +31,12 @@ There are some additional steps to activating a virtual env and this cannot be d
 
 ```sh
 # Create a pikaraoke wrapper script
-touch /home/pi/launch-pikaraoke-venv.sh
-chmod +x /home/pi/launch-pikaraoke-venv.sh
-nano /home/pi/launch-pikaraoke-venv.sh
+touch ~/launch-pikaraoke-venv.sh
+chmod +x ~/launch-pikaraoke-venv.sh
+nano ~/launch-pikaraoke-venv.sh
 ```
 
-Add this to the `/home/pi/launch-pikaraoke-venv.sh` file (assuming your virtual env is located at: `~/.venv`)
+Add this to the `~/launch-pikaraoke-venv.sh` file (assuming your virtual env is located at: `~/.venv`). Note that this all assumes `/home/pi` is the absolute path of your home directory. Change this out as necessary (`echo $HOME` should tell your the absolute path).
 
 ```sh
 #!/bin/sh
@@ -44,7 +44,7 @@ source /home/pi/.venv/bin/activate
 pikaraoke
 ```
 
-Next, edit your `/home/pi/.config/autostart/pikaraoke.desktop` file to include this:
+Next, edit your `~/.config/autostart/pikaraoke.desktop` file to include this:
 
 ```
 [Desktop Entry]
