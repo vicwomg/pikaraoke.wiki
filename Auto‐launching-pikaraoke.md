@@ -1,4 +1,4 @@
-# Raspberry Pi
+# Linux / Raspberry Pi
 
 Start by adding a new autostart launcher
 
