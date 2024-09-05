@@ -2,13 +2,15 @@
 
 Start by adding a new autostart launcher. 
 
+## Add an autostart file for pikaraoke
+
 ```sh
 ## Create an autostart launcher
 mkdir ~/.config/autostart
 touch ~/.config/autostart/pikaraoke.desktop
 ```
 
-## Add an autolaunch script
+## Edit the autolaunch file
 
 ### Instructions if pikaraoke is installed globally
 
