@@ -1,8 +1,8 @@
 # Linux / Raspberry Pi
 
-Start by adding a new autostart launcher. 
-
 ## Add an autostart file for pikaraoke
+
+Start by adding a new autostart launcher. 
 
 ```sh
 ## Create an autostart launcher
