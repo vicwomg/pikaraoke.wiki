@@ -4,7 +4,7 @@ Note that much of this info is relevant only to Raspberry Pi devices.
 
 ### How do I update pikaraoke to the latest version?
 
-`pip install --upgrade pikaraoke`
+`pip install pikaraoke --upgrade`
 
 ### I'm not hearing audio out of the headphone jack (rpi)
 
