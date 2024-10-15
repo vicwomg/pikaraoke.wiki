@@ -65,7 +65,7 @@ Install pikaraoke from PyPi
 12. Create the systemd service:
 `sudo nano /etc/systemd/system/pikaraoke.service`
 
-
+```
 [Unit]
 Description=pikaraoke
 After=multi-user.target
@@ -82,6 +82,7 @@ RestartSec=3
 
 [Install]
 WantedBy=multi-user.target
+```
 
 13. Install the service:
 `sudo systemctl enable pikaraoke.service`
