@@ -112,6 +112,7 @@ Check devices by running beacue this may move depending on which OS or pi device
 `aplay -l` 
 Look to see what device and subdevices the bcm2835 Headphones jack is on:
 
+```
 card 0: vc4hdmi0 [vc4-hdmi-0], device 0: MAI PCM i2s-hifi-0 [MAI PCM i2s-hifi-0]
   Subdevices: 1/1
   Subdevice #0: subdevice #0
@@ -128,14 +129,17 @@ card 2: Headphones [bcm2835 Headphones], device 0: bcm2835 Headphones [bcm2835 H
   Subdevice #5: subdevice #5
   Subdevice #6: subdevice #6
   Subdevice #7: subdevice #7
+```
 
 Edit the ALSA config to match the above settings: 
 `sudo nano /usr/share/alsa/alsa.conf`
 
+```
 defaults.ctl.card 2
 defaults.pcm.card 2
 defaults.pcm.device 0
 defaults.pcm.subdevice 0
+```
 
 Intsall the PulseAudio utilities so we can set the default volume (your level may be different. Start with 70%) 
 
@@ -155,8 +159,10 @@ Click to download and Transfer the "loading" graphic file via SCP to '/home/pi/l
 
 `sudo nano /opt/custompios/scripts/run_onepageos`
 
+```
 feh --bg-scale /home/pi/loading.png
 #feh --bg-center /opt/custompios/background.png
+```
 
 ![363741102-f77131ab-808d-481d-9d33-e375cf452075](https://github.com/user-attachments/assets/4a7d4714-f759-4405-b713-93f01605cdf6)
 
@@ -196,6 +202,8 @@ Create the directories and apply world permissions (this is for ease of function
 `sudo nano /etc/samba/smb.conf`
 
 Add the following section:
+
+```
 	[karaoke]
 	comment = Shared folder
 	path = /home/pi/pikaraoke-songs/
@@ -207,6 +215,7 @@ Add the following section:
 	directory mask = 0777
 	public = yes
 	guest ok = yes
+```
  
 `sudo service smbd restart`
 `sudo service nmbd restart`
