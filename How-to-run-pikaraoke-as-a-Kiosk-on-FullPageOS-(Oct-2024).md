@@ -1,4 +1,4 @@
-This howto was written by @romeo1984. Thanks!
+This howto was written by @romeo1984. Original discussion post is [here](https://github.com/vicwomg/pikaraoke/discussions/406)
 
 ***
 
