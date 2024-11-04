@@ -44,3 +44,5 @@ refactor: reorganize code structure for better readability
 style: format code according to Prettier standards
 test: add unit tests for user authentication
 ```
+
+This guide by [arunkumarvallal](https://arunkumarvallal.medium.com/become-a-pro-at-commit-messages-using-commitlint-56dab86333b3) is a good guideline for how to write good commitlint messages
