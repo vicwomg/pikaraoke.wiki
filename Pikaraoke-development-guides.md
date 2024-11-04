@@ -1,0 +1,42 @@
+## Developing pikaraoke
+
+The Pikaraoke project utilizes Poetry for dependency management and local development.
+
+- Install poetry: [Poetry](https://python-poetry.org/docs/#installation)
+- Git clone this repo
+
+From the pikaraoke directory:
+
+```sh
+# install dependencies
+poetry install
+```
+
+```sh
+# Run pikaraoke from the local codebase
+poetry run pikaraoke
+```
+
+## Running pre-commit checks
+
+Before committing, run code-quality check on 
+`poetry run pre-commit run --config code_quality/.pre-commit-config.yaml --all-files`
+
+## Commitlint
+
+Commit messages must follow the commitlint format
+
+At a minimum, this is `<type>: <description>`
+
+Examples: 
+```
+build: update npm dependency
+ci: add circleci configuration file
+docs: fix typo in foo.md and bar.md
+perf: optimize database query for faster response times
+feat: allow provided config object to extend other configs
+fix: resolve issue with incorrect data rendering
+refactor: reorganize code structure for better readability
+style: format code according to Prettier standards
+test: add unit tests for user authentication
+```
