@@ -19,8 +19,12 @@ poetry run pikaraoke
 
 ## Running pre-commit checks
 
-Before committing, run code-quality check on 
+Commits that do not meet the code quality requirements will be rejected by CI and slow down the PR process. 
+
+Before committing, run code-quality check on your codebase with:
 `poetry run pre-commit run --config code_quality/.pre-commit-config.yaml --all-files`
+
+This should auto-fix where it can. 
 
 ## Commitlint
 
