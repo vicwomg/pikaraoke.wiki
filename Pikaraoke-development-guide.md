@@ -46,3 +46,11 @@ test: add unit tests for user authentication
 ```
 
 This guide by [arunkumarvallal](https://arunkumarvallal.medium.com/become-a-pro-at-commit-messages-using-commitlint-56dab86333b3) is a good guideline for how to write good commitlint messages
+
+## PRs / Release process
+
+PRs will be merged to a development branch for the next release, not directly master.
+
+Upon approval, PRs will be squashed into a single commit, which will include a proper commitlint message
+
+When a release branch is deemed ready, it will be rebased and merged to master with all the commits from the collected PRs.
