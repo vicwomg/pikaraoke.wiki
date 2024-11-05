@@ -53,4 +53,4 @@ PRs will be merged to a development branch for the next release, not directly ma
 
 Upon approval, PRs will be squashed into a single commit, which will include a proper commitlint message
 
-When a release branch is deemed ready, it will be rebased and merged to master with all the commits from the collected PRs.
+When a release branch is deemed ready, it will be rebased and merged to master with all the commits from the collected PRs. Github actions will handle all the releasing to PyPi and creating a new release page summary in Github.
