@@ -6,6 +6,8 @@ Note that much of this info is relevant only to Raspberry Pi devices.
 
 `pip install pikaraoke --upgrade`
 
+If you initially installed with the `--break-system-packages` parameter, you may need to add it to this command.
+
 ### I'm not hearing audio out of the headphone jack (rpi)
 
 You should be able to right-click the speaker icon in the upper right of the desktop of the OS to change the audio output device. If that fails, see the official raspberry pi docs on [changing audio output](https://www.raspberrypi.com/documentation/computers/configuration.html#change-audio-output)
