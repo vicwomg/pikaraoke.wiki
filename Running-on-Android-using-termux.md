@@ -9,7 +9,9 @@ Open the Termux App (A terminal emulator similar to linux)
 Optional (but recommended):
 
 Select a repo that is closer to your geographical location, otherwise downloading might be slow:
-```termux-change-repo```
+```
+termux-change-repo
+```
 
 Follow the UI to select the repo closest to you.
 
