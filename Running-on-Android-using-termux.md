@@ -2,11 +2,16 @@ Thanks to contributor @jepes1981 for getting Android support working!
 
 ---
 
-Install the Termux App via https://f-droid.org/en/packages/com.termux/ or from Google Play via https://play.google.com/store/apps/details?id=com.termux
+Install the Termux App via https://f-droid.org/en/packages/com.termux/ (available for Android 5.0 and above) or from Google Play via https://play.google.com/store/apps/details?id=com.termux (may be limited to newer OS)
 
 Open the Termux App (A terminal emulator similar to linux)
 
 Optional (but recommended):
+
+Select a repo that is closer to your geographical location, otherwise downloading might be slow:
+```termux-change-repo```
+
+Follow the UI to select the repo closest to you.
 
 Update the packages using the command:
 ```
