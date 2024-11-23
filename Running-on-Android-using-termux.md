@@ -19,4 +19,4 @@ Install python and ffmpeg:
 pkg install python ffmpeg
 ```
 
-From this point onwards, you only need to follow the installation for Raspberry pi / Linux / OSX in the readme. Note that Android will only run in headless mode. 
+From this point onwards, you only need to follow the installation for Raspberry pi / Linux / OSX in the readme via `pip install pikaraoke`. Note that Android will only run in headless mode. 
