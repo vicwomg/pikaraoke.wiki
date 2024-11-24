@@ -38,4 +38,7 @@ Then launch with
 pikaraoke
 ```
 
-Note that Android will only run in headless mode. 
+Current known issues:
+- Will only run in headless mode. 
+- Transposing doesn't work (ffmpeg needs to be recompiled with lib-rubberband
+- Backgrounding/screen off will halt network connectivity
