@@ -50,7 +50,7 @@ Current known issues:
 You will need to re-compile ffmpeg with the `librubberband` feature to allow pitch shifting.
 
 ```
-pkg install git nano rubberband
+pkg install git rubberband
 ```
 
 Git clone the Termux packages repo, the set it up:
@@ -61,7 +61,7 @@ cd termux-packages
 ./scripts/setup-termux.sh
 ```
 
-edit the file `./packages/ffmpeg/build.sh`
+edit the file `./packages/ffmpeg/build.sh` For simplicity, this is using the nano editor:
 
 ```
 nano ./packages/ffmpeg/build.sh
