@@ -45,7 +45,7 @@ Current known issues:
 - Transposing doesn't work (ffmpeg needs to be recompiled with lib-rubberband
 - Backgrounding/screen off will halt network connectivity
 
-## Fixing transposing issues
+## Fixing transposing issues (advanced)
 
 You will need to re-compile ffmpeg with the lib-rubberband feature to allow pitch shifting.
 
