@@ -44,3 +44,41 @@ Current known issues:
 - Will only run in headless mode. 
 - Transposing doesn't work (ffmpeg needs to be recompiled with lib-rubberband
 - Backgrounding/screen off will halt network connectivity
+
+## Fixing transposing issues
+
+You will need to re-compile ffmpeg with the lib-rubberband feature to allow pitch shifting.
+
+```
+pkg install git nano rubberband
+```
+
+Git clone the Termux packages repo, the set it up:
+
+```
+git clone https://github.com/termux/termux-packages.git
+cd termux-packages
+./scripts/setup-termux.sh
+```
+
+edit the file `./packages/ffmpeg/build.sh`
+
+```
+nano ./packages/ffmpeg/build.sh
+```
+
+Find the line `$TERMUX_PKG_SRCDIR/configure` and underneath it, add the following line to enable `librubberband` in the compilation. You may just want to add it where it fits in alphabetically with the other enabled libraries:
+
+```
+--enable-librubberband \
+```
+
+Uninstall ffmpeg (if already installed) then rebuild:
+
+```
+pkg uninstall ffmpeg
+./build-package.sh -I ffmpeg
+```
+
+This will take a few minutes. After it's done, run `ffmpeg` and it should list `--enable-librubberband` in its configuration output. Relaunch pikaraoke and it should now support transposing!
+
