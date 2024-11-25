@@ -73,6 +73,8 @@ Find the line `$TERMUX_PKG_SRCDIR/configure` and underneath it, add the followin
 --enable-librubberband \
 ```
 
+Ctrl+X to save and quit nano. 
+
 Uninstall ffmpeg (if already installed) then rebuild:
 
 ```
