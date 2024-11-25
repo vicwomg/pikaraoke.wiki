@@ -82,5 +82,5 @@ pkg uninstall ffmpeg
 ./build-package.sh -I ffmpeg
 ```
 
-This will take a few minutes. After it's done, run `ffmpeg` and it should list `--enable-librubberband` in its configuration output. Relaunch pikaraoke and it should now support transposing!
+This will take 10 minutes or more on a slower device. After it's done, run `ffmpeg` and it should list `--enable-librubberband` in its configuration output. Relaunch pikaraoke and it should now support transposing!
 
