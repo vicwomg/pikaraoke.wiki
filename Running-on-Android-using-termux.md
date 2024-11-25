@@ -49,6 +49,8 @@ Current known issues:
 
 You will need to re-compile ffmpeg with the `librubberband` feature to allow pitch shifting.
 
+Install git and rubberband
+
 ```
 pkg install git rubberband
 ```
