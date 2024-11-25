@@ -55,7 +55,7 @@ Install git and rubberband
 pkg install git rubberband
 ```
 
-Git clone the Termux packages repo, the set it up:
+Git clone the Termux packages repo, then set it up:
 
 ```
 git clone https://github.com/termux/termux-packages.git
