@@ -8,17 +8,17 @@ Open the Termux App (A terminal emulator similar to linux)
 
 ## Optional (but recommended):
 
-Select a repo that is closer to your geographical location, otherwise downloading might be slow:
+Run the following command to select a package repo that is closer to your geographical location, otherwise downloading might be slow. Follow the UI to select the location closest to you:
 ```
 termux-change-repo  
 ```
 
-Follow the UI to select the repo closest to you.
-
-Update the packages using the command:
+Next, update the packages using the command:
 ```
 pkg update && pkg upgrade
 ```
+
+Note that screen off and backgrounding the app might halt the network connection, so keep it open while it completes.
 
 ## Install python and ffmpeg:
 
