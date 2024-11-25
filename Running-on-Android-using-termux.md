@@ -6,7 +6,7 @@ Install the Termux App via https://f-droid.org/en/packages/com.termux/ (availabl
 
 Open the Termux App (A terminal emulator similar to linux)
 
-Optional (but recommended):
+## Optional (but recommended):
 
 Select a repo that is closer to your geographical location, otherwise downloading might be slow:
 ```
@@ -20,11 +20,13 @@ Update the packages using the command:
 pkg update && pkg upgrade
 ```
 
-Install python and ffmpeg:
+## Install python and ffmpeg:
 
 ```
 pkg install python ffmpeg
 ```
+
+## Install Pikaraoke via pip:
 
 From this point onwards, you only need to follow the installation for Raspberry pi / Linux / OSX in the readme via 
 
