@@ -47,7 +47,7 @@ Current known issues:
 
 ## Fixing transposing issues (advanced)
 
-You will need to re-compile ffmpeg with the lib-rubberband feature to allow pitch shifting.
+You will need to re-compile ffmpeg with the `librubberband` feature to allow pitch shifting.
 
 ```
 pkg install git nano rubberband
