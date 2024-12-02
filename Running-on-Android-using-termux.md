@@ -1,4 +1,4 @@
-Thanks to contributor @jepes1981 for getting Android support working!
+Thanks to contributor @jepes1981 for getting Android support working! This is a pretty sweet mobile pikaraoke headless server rig! 
 
 ---
 
