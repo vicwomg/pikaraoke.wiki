@@ -41,5 +41,5 @@ pikaraoke
 ```
 
 Current known issues:
-- Will only run in headless mode. 
+- Will only run in headless mode (will automatically detect Termux/Android and override the default setting)
 - Backgrounding/screen off will halt network connectivity
