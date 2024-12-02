@@ -1,4 +1,4 @@
-This guide comes courtesy of @lvmasterrj
+This guide comes courtesy of @lvmasterrj (source: https://github.com/vicwomg/pikaraoke/discussions/430 )
 
 ---
 
