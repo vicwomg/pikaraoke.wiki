@@ -9,6 +9,7 @@ From the pikaraoke directory:
 
 ```sh
 # install dependencies
+poetry config virtualenvs.in-project true # necessary for vscode to pick up the .venv dir properly
 poetry install
 ```
 
