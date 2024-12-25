@@ -27,6 +27,9 @@ Before committing, run code-quality check on your codebase with:
 
 This should auto-fix where it can. 
 
+You can also configure the project to always run the pre-commit hooks with:
+`pre-commit install --config code_quality/.pre-commit-config.yaml`
+
 ## Commitlint
 
 Commit messages must follow the commitlint format
