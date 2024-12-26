@@ -8,7 +8,7 @@ First, start a pikaraoke server with the `--headless` option. Make a note of the
 
 - On computer that is connected to the same wifi, open Chrome browser
 - Open the splash screen URL (ex: http://192.168.86.34:5555/splash )
-- Cast this tab to your chromecast (cast is under the triple dot menu > Cast, save, and share
+- Cast this tab to your chromecast (cast is under the triple dot menu > Cast, save, and share > Cast )
 
 # Method 2: 
 
