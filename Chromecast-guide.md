@@ -4,7 +4,7 @@ Start a pikaraoke server with the `--headless` option. Make a note of the splash
 
 # Method 1: 
 
-##cast a browser tab (requires a computer with a Chrome browser)
+## Cast a browser tab (requires a computer with a Chrome browser)
 
 - On computer that is connected to the same wifi, open Chrome browser
 - Open the splash screen URL (ex: http://192.168.86.34:5555/splash )
@@ -12,7 +12,7 @@ Start a pikaraoke server with the `--headless` option. Make a note of the splash
 
 # Method 2: 
 
-## open the splash screen on the chromecast browser natively
+## Open the splash screen on the chromecast browser natively
 
 - On another computer on the same wifi, visit: [URL Cast Receiver - https://demille.github.io/url-cast-receiver/ ](https://demille.github.io/url-cast-receiver/ ) (this is a utility for sending a URL to your chromecast to open it in its native browser)
 - Click "start cast session" and select your chromecast
