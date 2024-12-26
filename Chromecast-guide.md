@@ -1,6 +1,6 @@
 A headless pikaraoke server can be accessed on a Chromecast a couple of ways:
 
-Start a pikaraoke server with the `--headless` option. Make a note of the splash screen URL.
+First, start a pikaraoke server with the `--headless` option. Make a note of the splash screen URL.
 
 # Method 1: 
 
