@@ -2,13 +2,17 @@ A headless pikaraoke server can be accessed on a Chromecast a couple of ways:
 
 Start a pikaraoke server with the `--headless` option. Make a note of the splash screen URL.
 
-# Method 1: cast a browser tab (requires a computer with a Chrome browser)
+# Method 1: 
+
+##cast a browser tab (requires a computer with a Chrome browser)
 
 - On computer that is connected to the same wifi, open Chrome browser
 - Open the splash screen URL (ex: http://192.168.86.34:5555/splash )
 - Cast this tab to your chromecast (cast is under the triple dot menu > Cast, save, and share
 
-# Method 2: open the splash screen on the chromecast browser natively
+# Method 2: 
+
+## open the splash screen on the chromecast browser natively
 
 - On another computer on the same wifi, visit: [URL Cast Receiver - https://demille.github.io/url-cast-receiver/ ](https://demille.github.io/url-cast-receiver/ ) (this is a utility for sending a URL to your chromecast to open it in its native browser)
 - Click "start cast session" and select your chromecast
