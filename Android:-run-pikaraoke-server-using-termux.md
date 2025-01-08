@@ -43,3 +43,4 @@ pikaraoke
 Current known issues:
 - Will only run in headless mode (will automatically detect Termux/Android and override the default setting)
 - Backgrounding/screen off will halt network connectivity
+- Chrome mobile doesn't support full screen, you can use [Fully Kiosk Browser](https://play.google.com/store/apps/details?id=de.ozerov.fully&pcampaignid=web_share) if you need that functionality
