@@ -12,16 +12,20 @@ Here is a snapshot (may not be up to date):
 
 ```
 usage: pikaraoke [-h] [-p PORT] [-d DOWNLOAD_PATH [DOWNLOAD_PATH ...]]
-                 [-y YOUTUBEDL_PATH [YOUTUBEDL_PATH ...]] [-v VOLUME] [-n]
+                 [-y YOUTUBEDL_PATH [YOUTUBEDL_PATH ...]]
+                 [--youtubedl-proxy YOUTUBEDL_PROXY] [-v VOLUME] [-n]
                  [-s SPLASH_DELAY] [-t SCREENSAVER_TIMEOUT] [-l LOG_LEVEL]
                  [--hide-url] [--prefer-hostname] [--hide-overlay]
-                 [--hide-notifications] [--hide-raspiwifi-instructions]
-                 [--hide-splash-screen] [--high-quality] [-c] [-b BUFFER_SIZE]
+                 [--hide-notifications] [--hide-splash-screen]
+                 [--high-quality] [-c] [-b BUFFER_SIZE]
                  [--logo-path LOGO_PATH [LOGO_PATH ...]] [-u URL]
                  [--window-size WINDOW_SIZE] [--admin-password ADMIN_PASSWORD]
                  [--disable-bg-music] [--bg-music-volume BG_MUSIC_VOLUME]
                  [--bg-music-path BG_MUSIC_PATH [BG_MUSIC_PATH ...]]
-                 [--disable-score] [--limit-user-songs-by LIMIT_USER_SONGS_BY]
+                 [--bg-video-path BG_VIDEO_PATH [BG_VIDEO_PATH ...]]
+                 [--disable-bg-video] [--disable-score]
+                 [--limit-user-songs-by LIMIT_USER_SONGS_BY]
+                 [--config-file-path CONFIG_FILE_PATH]
 
 options:
   -h, --help            show this help message and exit
@@ -31,6 +35,9 @@ options:
                         ~/pikaraoke-songs)
   -y YOUTUBEDL_PATH [YOUTUBEDL_PATH ...], --youtubedl-path YOUTUBEDL_PATH [YOUTUBEDL_PATH ...]
                         Path of youtube-dl. (default: yt-dlp)
+  --youtubedl-proxy YOUTUBEDL_PROXY
+                        Proxy server to use for youtube-dl, in case blocked by
+                        a firewall
   -v VOLUME, --volume VOLUME
                         Set initial player volume. A value between 0 and 1.
                         (default: 0.85)
@@ -39,10 +46,10 @@ options:
                         slower devices (default: False)
   -s SPLASH_DELAY, --splash-delay SPLASH_DELAY
                         Delay during splash screen between songs (in secs).
-                        (default: 3 )
+                        (default: 2 )
   -t SCREENSAVER_TIMEOUT, --screensaver-timeout SCREENSAVER_TIMEOUT
-                        Delay before the screensaver begins (in secs).
-                        (default: 300 )
+                        Delay before the screensaver begins (in secs). Set to
+                        0 to disable screensaver. (default: 300 )
   -l LOG_LEVEL, --log-level LOG_LEVEL
                         Logging level int value (DEBUG: 10, INFO: 20, WARNING:
                         30, ERROR: 40, CRITICAL: 50). (default: 20 )
@@ -54,9 +61,6 @@ options:
   --hide-overlay        Hide all overlays that show on top of video, including
                         current/next song, pikaraoke QR code and IP
   --hide-notifications  Hide notifications from the splash screen.
-  --hide-raspiwifi-instructions
-                        Hide RaspiWiFi setup instructions from the splash
-                        screen.
   --hide-splash-screen, --headless
                         Headless mode. Don't launch the splash screen/player
                         on the pikaraoke server
@@ -99,10 +103,17 @@ options:
                         Path to a custom directory for the splash screen
                         background music. Directory must contain mp3 files
                         which will be randomized in a playlist.
+  --bg-video-path BG_VIDEO_PATH [BG_VIDEO_PATH ...]
+                        Path to a background video mp4 file. Will play in the
+                        background of the splash screen.
+  --disable-bg-video    Disable background video on splash screen
   --disable-score       Disable the score screen after each song
   --limit-user-songs-by LIMIT_USER_SONGS_BY
                         Limit the number of songs a user can add to queue.
                         User name 'Pikaraoke' is always unlimited (default: 0
                         = unlimited)
-
-```
+  --config-file-path CONFIG_FILE_PATH
+                        Path to a config file to load settings from. Config
+                        file settings are set in the web interface or manually
+                        edited and will override command line arguments.
+                        Default config.ini```
