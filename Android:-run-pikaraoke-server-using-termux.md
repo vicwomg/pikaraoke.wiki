@@ -20,10 +20,11 @@ pkg update && pkg upgrade
 
 Note that screen off and backgrounding the app might halt the network connection, so keep it open while it completes.
 
-## Install python and ffmpeg:
+## Install python, ffmpeg, and binutils:
 
 ```
 pkg install python ffmpeg
+pkg install -y binutils-is-llvm
 ```
 
 ## Install Pikaraoke via pip:
