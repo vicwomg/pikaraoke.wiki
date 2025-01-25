@@ -23,8 +23,7 @@ Note that screen off and backgrounding the app might halt the network connection
 ## Install python, ffmpeg, and binutils:
 
 ```
-pkg install python ffmpeg
-pkg install -y binutils-is-llvm
+pkg install python ffmpeg binutils-is-llvm
 ```
 
 ## Install Pikaraoke via pip:
