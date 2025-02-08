@@ -1,3 +1,5 @@
+AV sync guide by @lvmasterrj 
+
 When running Pikaraoke with the sound output going to a Bluetooth speaker, due to Bluetooth latency, the speaker audio may have a slight delay compared to the video.
 
 Here's how to Test and Fix Audio/Video synchronization:
