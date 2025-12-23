@@ -51,6 +51,10 @@ test: add unit tests for user authentication
 
 This guide by [arunkumarvallal](https://arunkumarvallal.medium.com/become-a-pro-at-commit-messages-using-commitlint-56dab86333b3) is a good guideline for how to write good commitlint messages
 
+## Guidelines
+
+- Please keep your PRs focused on a **single issue**. Large PRs are take a long time to review. Furthermore, PRs will be squashed on merge, so if they contain a bunch of unrelated work the context for that will be lost in the release notes.
+
 ## PRs / Release process
 
 PRs will be merged to a development branch for the next release, not directly master.
