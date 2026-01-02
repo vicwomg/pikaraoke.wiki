@@ -57,11 +57,9 @@ This guide by [arunkumarvallal](https://arunkumarvallal.medium.com/become-a-pro-
 
 ## PRs / Release process
 
-PRs will be merged to a development branch for the next release, not directly master.
+Upon approval, PRs will be squashed into a single commit, which will include a proper commitlint message. PRs will be squashed and merged to master for the next release.
 
-Upon approval, PRs will be squashed into a single commit, which will include a proper commitlint message
-
-When a release branch is deemed ready, it will be rebased and merged to master with all the commits from the collected PRs. Github actions will handle all the releasing to PyPi and creating a new release page summary in Github.
+When the master branch is deemed ready, the admin will fire off a release from the `Actions tab > release-please > Run workflow` . Github actions will handle all the releasing to PyPi, docker, and creating a new release page summary in Github.
 
 Release checklist:
 - Do translations need updating?
