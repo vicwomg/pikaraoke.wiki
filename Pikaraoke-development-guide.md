@@ -59,9 +59,9 @@ This guide by [arunkumarvallal](https://arunkumarvallal.medium.com/become-a-pro-
 
 Upon approval, PRs will be squashed into a single commit, which will include a proper commitlint message. PRs will be squashed and merged to master for the next release.
 
-When the master branch is deemed ready, the admin will fire off a release from the `Actions tab > release-please > Run workflow` . Github actions will handle all the releasing to PyPi, docker, and creating a new release page summary in Github.
-
-Release checklist:
+Before proceeding, consider the release checklist:
 - Do translations need updating?
 - Do you need to bump the minimum yt-dlp version?
 - Are there are dependabot updates that should be included?
+
+When the master branch is deemed ready, the admin will fire off a release from the `Actions tab > release-please > Run workflow` . Github actions will handle all the releasing to PyPi, docker, and creating a new release page summary in Github.
