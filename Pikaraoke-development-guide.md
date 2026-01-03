@@ -64,4 +64,4 @@ Before proceeding, consider the release checklist:
 - Do you need to bump the minimum yt-dlp version?
 - Are there are dependabot updates that should be included?
 
-When the master branch is deemed ready, the admin will fire off a release from the `Actions tab > release-please > Run workflow` . Github actions will handle all the releasing to PyPi, docker, and creating a new release page summary in Github.
+When the master branch is deemed ready, the admin will fire off a release from the `Actions tab > release-please > Run workflow`. This creates a release PR with the changelist. Review it, then merge. THen run the same workflow again, and Github actions will handle all the releasing to PyPi, docker, and creating a new release page summary in Github.
