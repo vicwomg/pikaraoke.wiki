@@ -50,6 +50,14 @@ msgstr ""
 " <a onClick=\"handleConfirmation()\">confirmar</a> ."
 ```
 
+### Updating translations
+
+When pikaraoke releases new versions, very often there are new items to be translated or older tranlation strings that need to be reviewed.
+
+To find new strings to be translated, click one of the links below and find the strings that have not yet been update by looking for: `msgstr ""` (note that sometimes this search returns false positives, but should be a good start)
+
+Also search for the string `#, fuzzy`. This will show a translation item that tried to auto-resolve, but the system is unsure if its correct. Double-check the translation and correct it if necessary. Then remove the string `#, fuzzy` to accept the translation
+
 ### Needs Update:
 
 - [Finnish](https://github.com/vicwomg/pikaraoke/blob/master/pikaraoke/translations/fi_FI/LC_MESSAGES/messages.po)
