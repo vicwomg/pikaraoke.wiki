@@ -56,7 +56,7 @@ When pikaraoke releases new versions, very often there are new items to be trans
 
 To find new strings to be translated, click one of the links below and find the strings that have not yet been update by looking for: `msgstr ""` (note that sometimes this search returns false positives, but should be a good start)
 
-Also search for the string `#, fuzzy`. This will show a translation item that tried to auto-resolve, but the system is unsure if its correct. Double-check the translation and correct it if necessary. Then remove the string `#, fuzzy` to accept the translation
+Also search for the string `#, fuzzy`. This will show a translation item that tried to auto-resolve, but the system is unsure if its correct. Double-check the translation and correct it if necessary. Then remove the line `#, fuzzy` to accept the translation. If the line says: `#, fuzzy, python`, replace it with `#, python`
 
 ### Needs Update:
 
