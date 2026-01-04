@@ -57,14 +57,14 @@ msgstr ""
 - [Portuguese](https://github.com/vicwomg/pikaraoke/blob/master/pikaraoke/translations/pt_BR/LC_MESSAGES/messages.po)
 - [Chinese](https://github.com/vicwomg/pikaraoke/blob/master/pikaraoke/translations/zh_Hans_CN/LC_MESSAGES/messages.po)
 - [Italian](https://github.com/vicwomg/pikaraoke/blob/master/pikaraoke/translations/it_IT/LC_MESSAGES/messages.po)
+- [French](https://github.com/vicwomg/pikaraoke/blob/master/pikaraoke/translations/fr_FR/LC_MESSAGES/messages.po)
+- [German](https://github.com/vicwomg/pikaraoke/blob/master/pikaraoke/translations/de_DE/LC_MESSAGES/messages.po)
+- [Russian](https://github.com/vicwomg/pikaraoke/blob/master/pikaraoke/translations/ru_RU/LC_MESSAGES/messages.po)
 
 ### Needs full translation:
 
-- [French](https://github.com/vicwomg/pikaraoke/blob/master/pikaraoke/translations/fr_FR/LC_MESSAGES/messages.po)
-- [German](https://github.com/vicwomg/pikaraoke/blob/master/pikaraoke/translations/de_DE/LC_MESSAGES/messages.po)
 - [Japanese](https://github.com/vicwomg/pikaraoke/blob/master/pikaraoke/translations/ja_JP/LC_MESSAGES/messages.po)
 - [Korean](https://github.com/vicwomg/pikaraoke/blob/master/pikaraoke/translations/ko_KR/LC_MESSAGES/messages.po)
 - [Dutch](https://github.com/vicwomg/pikaraoke/blob/master/pikaraoke/translations/nl_NL/LC_MESSAGES/messages.po)
 - [Norwegian](https://github.com/vicwomg/pikaraoke/blob/master/pikaraoke/translations/no_NO/LC_MESSAGES/messages.po)
-- [Russian](https://github.com/vicwomg/pikaraoke/blob/master/pikaraoke/translations/ru_RU/LC_MESSAGES/messages.po)
 - [Thai](https://github.com/vicwomg/pikaraoke/blob/master/pikaraoke/translations/th_TH/LC_MESSAGES/messages.po)
