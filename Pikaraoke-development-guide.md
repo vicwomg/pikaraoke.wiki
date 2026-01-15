@@ -8,7 +8,7 @@ The Pikaraoke project utilizes `uv` for dependency management and local developm
 From the pikaraoke directory:
 
 ```sh
-# Run pikaraoke from the local codebase
+# Install all dependencies and run pikaraoke from the local codebase
 uv run pikaraoke
 ```
 
