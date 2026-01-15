@@ -1,21 +1,15 @@
 ## Developing pikaraoke
 
-The Pikaraoke project utilizes Poetry for dependency management and local development.
+The Pikaraoke project utilizes `uv` for dependency management and local development.
 
-- Install poetry: [Poetry](https://python-poetry.org/docs/#installation)
+- Install uv: [uv](https://github.com/astral-sh/uv)
 - Git clone this repo
 
 From the pikaraoke directory:
 
 ```sh
-# install dependencies
-poetry config virtualenvs.in-project true # necessary for vscode to pick up the .venv dir properly
-poetry install
-```
-
-```sh
 # Run pikaraoke from the local codebase
-poetry run pikaraoke
+uv run pikaraoke
 ```
 
 ## Running pre-commit checks
@@ -23,7 +17,7 @@ poetry run pikaraoke
 Commits that do not meet the code quality requirements will be rejected by CI and slow down the PR process. 
 
 Before committing, run code-quality check on your codebase with:
-`poetry run pre-commit run --config code_quality/.pre-commit-config.yaml --all-files`
+`uv run pre-commit run --config code_quality/.pre-commit-config.yaml --all-files`
 
 This should auto-fix where it can. 
 
