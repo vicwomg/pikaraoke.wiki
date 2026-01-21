@@ -24,7 +24,7 @@ First, start a pikaraoke server with the `--headless` option. Make a note of the
 
 # Method 3:
 
-## Use a browser app to open pikaraoke ( courtesy of @safepay )
+## Use a "TV Bro" browser app to open pikaraoke ( courtesy of @safepay )
 
 ### Why TV Bro?
 - It does not ignore the `playsinline` feature in PiKaraoke like most Android TV browsers
