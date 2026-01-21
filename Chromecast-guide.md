@@ -22,4 +22,31 @@ First, start a pikaraoke server with the `--headless` option. Make a note of the
 
 <img width="768" alt="Screenshot 2025-01-21 at 11 02 56 AM" src="https://github.com/user-attachments/assets/855075bd-701d-4d09-ac3d-47a31abeb718" />
 
+# Method 3:
+
+## Use a browser app to open pikaraoke ( courtesy of @safepay )
+
+## Why TV Bro?
+- It does not ignore the `playsinline` feature in PiKaraoke like most Android TV browsers
+- This means that the user experience is seamless, just like a desktop browser
+- BUT, you have to manually click confirm once the PiKaraoke page loads because their autoplay policies are too strict to bypass
+- Faster than above options.
+
+### Step 1: Installation
+- Visit the Playstore and search for TV Bro (https://play.google.com/store/apps/details?id=com.phlox.tvwebbrowser)
+- Download and install TV Bro
+- Run TV Bro!
+
+### Step 2: Navigate to the PiKaraoke Splash Page
+- http://your.ip.address:port/splash
+- Save it as a bookmark for next time
+
+### Step 3: Click "Confirm"
+- A necessary step to ensure video will playback. This is unavoidable.
+
+### Step 4: Use it!
+- Use your phone browser to search and play.
+
+## Troubleshooting
+- If videos don't play there may still be a permissions issue. Refresh the splash page.
 
