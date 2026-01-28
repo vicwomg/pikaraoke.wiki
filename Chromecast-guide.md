@@ -38,7 +38,7 @@ First, start a pikaraoke server with the `--headless` option. Make a note of the
 - Run TV Bro!
 
 ### Step 2: Navigate to the PiKaraoke Splash Page
-- http://your.ip.address:port/splash
+- http://your.ip.address:port/splash?scale=0.6 (note the scale parameter, otherwise I find the UI is too large)
 - Save it as a bookmark for next time
 
 ### Step 3: Click "Confirm"
