@@ -4,9 +4,10 @@ Note that much of this info is relevant only to Raspberry Pi devices.
 
 ### How do I update pikaraoke to the latest version?
 
-`pip install pikaraoke --upgrade`
+If you used the one-line command installer, then:
+`uv tool upgrade pikaraoke`
 
-If you initially installed with the `--break-system-packages` parameter, you may need to add it to this command.
+If you initially installed with `pip` or `pipx`, it's likely `pip(x) install pikaraoke --upgrade`.
 
 ### I'm not hearing audio out of the headphone jack (rpi)
 
