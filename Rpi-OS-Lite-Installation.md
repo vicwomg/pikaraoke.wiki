@@ -1,90 +1,97 @@
-This guide comes courtesy of @lvmasterrj (source: https://github.com/vicwomg/pikaraoke/discussions/430 )
+> Tutorial originally by @lvmasterrj from [discussion #430](https://github.com/vicwomg/pikaraoke/discussions/430). Updated March 2026.
 
----
+This guide runs PiKaraoke in kiosk mode using **Raspberry Pi OS Bookworm Lite** (no desktop environment), reducing resource consumption on lower-end Pi hardware (3B+ and up).
 
-Inspired by the discussion started by [@romeo1984 about running pikaraoke kiosk mode with FullPageOS](https://github.com/vicwomg/pikaraoke/discussions/406), I decided to write this tutorial on running pikaraoke in kiosk mode with the "native" Bookworm Lite OS.
+## Prerequisites
 
-My issue was that using the RPI OS with desktop on my Pi 3b+ was making the system too slow and the easy solution was to overclocking my Pi which I didn't wanted to, so I found this solution on running the chromium without the need of the desktop which consumes less resources.
+- Raspberry Pi with Bookworm Lite OS installed via [Raspberry Pi Imager](https://www.raspberrypi.com/software/)
+- Python 3.10 or newer (included in Bookworm)
+- Wi-Fi configured (use `nmtui` after first boot)
 
-Is important to note that I'm using a Pi 3b+, I don't see why it wouldn't work with other pi versions, but I can't test them.
+> **Note:** During imaging, Raspberry Pi Imager lets you choose a custom username. This guide uses `pi` as the username throughout -- replace it with your own if you chose something different.
 
-First I installed the Bookworm Lite OS on my SD card, using the [Raspberry Pi Imager](https://www.raspberrypi.com/software/).
+## Step 1: Update Repositories
 
-_In the Imager, you can configure the Wi-Fi SSID, password, and SSH keys. If you're unfamiliar with this, just select the OS image and proceed. We'll configure Wi-Fi directly on the Pi later._
-
-SD card with image, plug it on the pi and start it on.
-
-**Configuring Wi-Fi:**
-After the boot process, run `nmtui` This will open the Network Manager where you can go to "Activate a connection", select your Wi-Fi and activate it. After that, exit the manager and let's start running some commands.
-
-### Steps
-
-**1. Updating the repositories:**
-It's always a good practice to update your repositories.
-
-In the CLI, run:
-```
+```bash
 sudo apt update
 sudo apt upgrade -y
 ```
 
-**3. Installing the necessary componentes:**
-Now we will install the necessary stuff to run the PiKaraoke and to run it in kiosk mode.
+## Step 2: Install Kiosk Dependencies
 
-In the CLI, run:
-```
-sudo apt-get install ffmpeg -y # Necessary to run the videos
-sudo apt-get install --no-install-recommends xserver-xorg -y # The window system
-sudo apt-get install --no-install-recommends xinit -y # Necessary to start the window
-sudo apt-get install --no-install-recommends chromium-browser -y # The browser to run the pikaraoke
-sudo apt-get install --no-install-recommends chromium-chromedriver -y # Some importante browser things
-sudo apt-get install openbox -y # A window manager
+These packages provide a minimal X11 session and a browser for the PiKaraoke UI. They are not installed by the PiKaraoke installer, so you need them manually.
+
+```bash
+sudo apt-get install --no-install-recommends xserver-xorg xinit openbox chromium -y
 ```
 
-**4. Installing Pikaraoke**
-Now we create and activate the virtual environment and install PiKaraoke
+> **Note:** On older Bookworm images, the package may be called `chromium-browser` instead of `chromium`. If the above fails, try `chromium-browser`.
 
-Create a .venv directory in the home directory:
-```
-python -m venv ~/.venv
-```
+## Step 3: Install PiKaraoke
 
-Activate your virtual environment:
-```
-source ~/.venv/bin/activate
+The easiest method is the one-line installer, which handles ffmpeg, uv, and PiKaraoke:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/vicwomg/pikaraoke/master/build_scripts/install/install.sh | bash
 ```
 
-Install PiKaraoke from PyPi:
-```
-pip install pikaraoke
+After installation, restart your terminal or run:
+
+```bash
+source ~/.bashrc
 ```
 
-**5. Configuring Kiosk Mode**
-In this step, we will configure the RPi to start the right things to run in kiosk mode
+Verify it works:
 
-Create a .xinitrc file in the home directory:
-```
-nano ~/.xinitrc
+```bash
+pikaraoke --help
 ```
 
-Add the following to launch the browser in kiosk mode
+<details>
+<summary>Alternative: manual install with uv</summary>
+
+```bash
+# Install ffmpeg
+sudo apt-get install ffmpeg -y
+
+# Install uv
+curl -fsSL https://astral.sh/uv/install.sh | sh
+source ~/.bashrc
+
+# Install pikaraoke
+uv tool install pikaraoke
 ```
+
+</details>
+
+## Step 4: Configure Kiosk Mode
+
+Create `~/.xinitrc`:
+
+```bash
+cat << 'EOF' > ~/.xinitrc
 #!/bin/sh
-xset -dpms  # disable DPMS (Energy Star) features
-xset s off  # disable screen saver
-xset s noblank  # don’t blank the video device
-. ~/.venv/bin/activate
-exec openbox-session & pikaraoke
+xset -dpms
+xset s off
+xset s noblank
+
+export PATH="$HOME/.local/bin:$PATH"
+
+exec openbox-session &
+pikaraoke
+EOF
+
+chmod +x ~/.xinitrc
 ```
 
-**Creating a Systemd Service to Start the System**
-Create a new service file called startx.service in the /etc/systemd/system/ directory:
-```
-sudo nano /etc/systemd/system/startx.service
-```
+This disables screen blanking/power saving and launches PiKaraoke inside a minimal Openbox window manager session.
 
-Add the following content to the file:
-```
+## Step 5: Auto-Start on Boot
+
+Create a systemd service to start X automatically. Replace `pi` with your username if different.
+
+```bash
+sudo cat << EOF > /etc/systemd/system/startx.service
 [Unit]
 Description=Start X at boot
 After=network.target
@@ -104,45 +111,51 @@ TTYPath=/dev/tty1
 
 [Install]
 WantedBy=multi-user.target
+EOF
 ```
 
-Reload the systemd services to recognize the new service:
-```
+Enable and start:
+
+```bash
 sudo systemctl daemon-reload
-```
-
-Enable the service so that it starts automatically on boot:
-```
 sudo systemctl enable startx.service
 ```
 
-And thats it!
+Reboot to test:
 
-### One more thing
-If you want to change the audio output, you can try the following:
-
-1. In the CLI run:
+```bash
+sudo reboot
 ```
+
+## Audio Configuration
+
+List available audio devices:
+
+```bash
 aplay -l
 ```
-It will list the playback hardware devices and show something like this:
-![image](https://github.com/user-attachments/assets/837e1724-83cd-425c-ae9b-7a771ebe75c1)
-Based on this, you will look for the desired output. In my case:
 
-HEADPHONE - it is card 0
-HDMI - it is card 1
+Note the card number for your output device (e.g., card 0, card 1).
 
-Now, in the CLI, run:
+Create or edit `~/.asoundrc` to set the default output. Replace the card number as needed:
+
+```bash
+cat << EOF > ~/.asoundrc
+pcm.!default {
+    type hw
+    card 0
+}
+
+ctl.!default {
+    type hw
+    card 0
+}
+EOF
 ```
-sudo nano ~/.asoundrc
-```
 
-clear everything (or comment out the lines with a `#`) and put this in place, changing 0 to the desired output card number:
-```
-defaults.pcm.card 0
-defaults.ctl.card 0
-```
+## Troubleshooting
 
-That's it. Hope it helps someone out there.
-
-@vicwomg keep up the excellent work. Let's have fun!
+- **`pikaraoke` command not found after install:** Make sure `~/.local/bin` is in your PATH. Add `export PATH="$HOME/.local/bin:$PATH"` to your `~/.bashrc`.
+- **Chromium package not found:** Try `chromium-browser` instead of `chromium`, or check with `apt-cache search chromium`.
+- **Black screen on boot:** Check the service logs with `journalctl -u startx.service` and verify your `.xinitrc` is executable.
+- **No audio:** Run `aplay -l` to verify your audio device is detected, and check the card number in `~/.asoundrc`.
