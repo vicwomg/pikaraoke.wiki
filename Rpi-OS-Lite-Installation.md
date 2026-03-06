@@ -1,3 +1,5 @@
+# RPi OS Lite Installation
+
 > Tutorial originally by @lvmasterrj from [discussion #430](https://github.com/vicwomg/pikaraoke/discussions/430). Updated March 2026.
 
 This guide runs PiKaraoke in kiosk mode using **Raspberry Pi OS Bookworm Lite** (no desktop environment), reducing resource consumption on lower-end Pi hardware (3B+ and up).
@@ -77,14 +79,26 @@ xset s noblank
 
 export PATH="$HOME/.local/bin:$PATH"
 
-exec openbox-session &
-pikaraoke
+# Start Openbox window manager
+openbox-session &
+
+# Start PiKaraoke server in the background (headless = no auto-browser)
+pikaraoke --headless &
+
+# Wait for the server to start
+sleep 5
+
+# Launch Chromium in kiosk mode pointing at PiKaraoke
+# This is the foreground process -- when it exits, X exits
+chromium --kiosk --noerrdialogs --disable-infobars --no-first-run \
+    --disable-session-crashed-bubble --disable-features=TranslateUI \
+    http://localhost:5555/splash
 EOF
 
 chmod +x ~/.xinitrc
 ```
 
-This disables screen blanking/power saving and launches PiKaraoke inside a minimal Openbox window manager session.
+This disables screen blanking/power saving, starts PiKaraoke as a headless server, then launches Chromium in full-screen kiosk mode pointing at the PiKaraoke UI.
 
 ## Step 5: Auto-Start on Boot
 
