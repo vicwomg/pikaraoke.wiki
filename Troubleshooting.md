@@ -1,6 +1,6 @@
-## Troubleshooting
+## Raspberry Pi
 
-Note that much of this info is relevant only to Raspberry Pi devices.
+This info is relevant only to Raspberry Pi devices.
 
 ### How do I update pikaraoke to the latest version?
 
@@ -65,19 +65,7 @@ The pi doesn't have a hardware audio input. Technically, you should be able to r
 
 Ideally, you'd have a mixer and amplifier that you could run the line out of the pi to, as well as the microphones. I used this affordable wireless microphone set from amazon: https://amzn.to/2OXKXdc (affiliate link) It has a line-in so you can also run PiKaraoke into the mix, and output to an amplifier.
 
-### How do I change song pitch/key?
-
-While a song is playing, the home screen of the web interface will show a transpose slider. Slide it up or down based on your preference and press the "ok" button to restart the song in the given key.
-
-### Some downloads have higher/lower volume than the rest. How can I normalize the audio?
-
-You can try the normalize command line option `pikaraoke --normalize-audio`.
-
-Note that this is rather CPU intensive and might struggle on slower pi devices.
-
-### How do I add cdg or mp3+cdg zip files?
-
-You'll need to add them manually by copying them to the root of your download folder. Run `pikaraoke --help` and look under DOWNLOAD_PATH to find out what the default folder is, or specify your own. Only cdg/mp3 pairs and .zip files are supported.
+## General
 
 ### My mp3/cdg file is not playing
 
