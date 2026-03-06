@@ -88,17 +88,18 @@ pikaraoke --headless &
 # Wait for the server to start
 sleep 5
 
-# Launch Chromium in kiosk mode pointing at PiKaraoke
-# This is the foreground process -- when it exits, X exits
+# Launch Chromium in kiosk mode pointing at PiKaraoke splash screen
 chromium --kiosk --noerrdialogs --disable-infobars --no-first-run \
     --disable-session-crashed-bubble --disable-features=TranslateUI \
+    --autoplay-policy=no-user-gesture-required \
+    --disable-gpu-compositing --disable-dev-shm-usage \
     http://localhost:5555/splash
 EOF
 
 chmod +x ~/.xinitrc
 ```
 
-This disables screen blanking/power saving, starts PiKaraoke as a headless server, then launches Chromium in full-screen kiosk mode pointing at the PiKaraoke UI.
+This disables screen blanking/power saving, starts PiKaraoke as a headless server, then launches Chromium in full-screen kiosk mode pointing at the PiKaraoke splash screen. The `--autoplay-policy` flag allows video autoplay without user interaction, and `--disable-gpu-compositing` prevents Chromium from crashing on Lite OS (which has no desktop compositor).
 
 ## Step 5: Auto-Start on Boot
 
