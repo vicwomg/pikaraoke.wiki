@@ -91,7 +91,7 @@ This disables screen blanking/power saving and launches PiKaraoke inside a minim
 Create a systemd service to start X automatically. Replace `pi` with your username if different.
 
 ```bash
-sudo cat << EOF > /etc/systemd/system/startx.service
+sudo tee /etc/systemd/system/startx.service > /dev/null << EOF
 [Unit]
 Description=Start X at boot
 After=network.target
