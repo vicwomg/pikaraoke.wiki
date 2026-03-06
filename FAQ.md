@@ -80,6 +80,10 @@ Yes. The splash screen shown on the TV between songs is highly configurable. The
 
 Yes. Launch with `--logo-path <path-to-image>` to display a custom logo image on the splash screen instead of the default PiKaraoke logo.
 
+### Does the splash screen support UI scaling?
+
+Yes. Append `?scale=<value>` to the splash screen URL (e.g., `http://<your-ip>:5555/splash?scale=1.5`) to scale all overlay elements -- logo, now playing info, QR code, score screen, notifications, and clock. This is useful when the splash screen is displayed on a very large or very small screen where the default element sizes don't look right. A value of `1` is the default; values greater than `1` make elements larger, and values less than `1` make them smaller.
+
 ## Queue Features
 
 ### Does PiKaraoke support round-robin (fair) queuing?
