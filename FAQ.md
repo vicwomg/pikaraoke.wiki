@@ -123,3 +123,14 @@ Yes. Launch with `--headless` (or `--hide-splash-screen`) to skip the splash scr
 ### How do I update yt-dlp when downloads stop working?
 
 YouTube occasionally changes its systems, which can break downloads. To update yt-dlp, go to the **Info** page and click the "Update yt-dlp" button (requires admin access if a password is set). You can also update manually by running `pip install --upgrade yt-dlp` in your terminal.
+
+### Can I run multiple "rooms" or separate karaoke sessions on the same machine?
+
+Yes. Run multiple PiKaraoke instances on different ports, each operating as an independent room with its own queue and library. Launch in headless mode with distinct ports:
+
+```
+pikaraoke --headless -p 5555 &
+pikaraoke --headless -p 6666 &
+```
+
+Singers connect to a specific room by navigating to the corresponding port (e.g., `http://<your-ip>:5555` or `http://<your-ip>:6666`). Each instance runs completely separately. Open the splash screen for a room at its `/splash` path (e.g., `http://<your-ip>:5555/splash`).
