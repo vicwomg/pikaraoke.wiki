@@ -38,6 +38,20 @@ Yes. Place the `.ass` subtitle file in the same directory as the `.mp4` file wit
 
 Songs are stored in the download directory, which defaults to `~/pikaraoke-songs` on most platforms (or `~\pikaraoke-songs` on Windows). You can change this with the `--download-path` command-line flag. The current path is shown on the Info page in the web interface.
 
+### How should I name my karaoke files for best results?
+
+PiKaraoke extracts artist and title information from filenames. For best results, use a **hyphen with spaces** as the separator:
+
+`Artist - Title.mp4` or `Title - Artist.mp4`
+
+Both orderings work — PiKaraoke detects which is which. This is the same format most YouTube karaoke tracks already use, so songs downloaded through PiKaraoke's search will typically work out of the box.
+
+- **Use ` - ` (space-dash-space) as the separator.** This is the standard format and the most reliable.
+- **YouTube IDs are handled automatically.** The ID suffix (e.g. `---dQw4w9WgXcQ` or `[dQw4w9WgXcQ]`) is stripped from display names.
+- **If there's no separator,** PiKaraoke will attempt to look up the artist via an online service, but a well-formatted filename is faster and more reliable.
+- **Subdirectories are supported.** You can organize songs into folders under your download path (set with `-d` / `--download-path`). PiKaraoke scans all subdirectories automatically.
+
+
 ### Does PiKaraoke support high-quality video downloads?
 
 Yes. When enabled by the admin on the Info page, PiKaraoke downloads higher-quality video (up to 1080p) instead of the default lower resolution. This uses more disk space and may impact performance on lower-spec devices.
