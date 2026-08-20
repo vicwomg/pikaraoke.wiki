@@ -1,7 +1,3 @@
-# FAQ
-
-Covers PiKaraoke 1.22.0.
-
 A note on page names: the navigation bar reads **Home**, **Queue**, **Songs**, **Add New**, and a menu holding **Rankings**, **Play History**, **Sessions** and **Settings**. Older documentation calls these the Files, Search and Info pages respectively.
 
 ## Connecting & Access
