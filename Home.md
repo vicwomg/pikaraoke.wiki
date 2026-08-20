@@ -8,7 +8,7 @@ See the sidebar for more pages/articles on pikaraoke topics.
 
 ## Pikaraoke command line options
 
-Here is a snapshot (as of ver 1.18.2):
+Here is a snapshot (as of ver 1.22.0):
 
 ```
 usage: pikaraoke [-h] [-p PORT] [-d DOWNLOAD_PATH [DOWNLOAD_PATH ...]] [--youtubedl-proxy YOUTUBEDL_PROXY] [--ytdl-args YTDL_ARGS] [--skip-youtubedl-upgrade] [-l LOG_LEVEL] [--prefer-hostname]
