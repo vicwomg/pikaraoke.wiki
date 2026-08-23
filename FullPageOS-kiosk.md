@@ -1,5 +1,7 @@
 This howto was written by @romeo1984. Original discussion post is [here](https://github.com/vicwomg/pikaraoke/discussions/406)
 
+*Last verified October 2024, against Chromium 122, yt-dlp 2024.10.07 and ffmpeg 5.1.6.*
+
 ***
 
 So, I've been running PiKaraoke since it was first posted. It has undergone a necessary evaluation that allowed for ease of supportability and portability across platforms. My particular use case was to have a Pi device that was a dedicated karaoke machine that was easy to use and share with friends who also liked my parties and wanted to have their own device for their own parties. The original pikaraoke version can be installed on a server-only OS that output video directly to the video port on my pi4 device. I also have 65,000 CDG files that I had to have because there were a lot of obscure songs that don't have a more modern MP4 version out there on YouTube. 
