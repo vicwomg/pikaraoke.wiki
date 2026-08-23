@@ -1,26 +1,24 @@
-Welcome to the PiKaraoke wiki. This is where the guides, tips and tricks live
-for running pikaraoke in all the places people have got it working.
+Welcome to the PiKaraoke wiki — guides, tips and tricks for running pikaraoke in
+all the places people have got it working.
 
-**Installing for the first time?** The install instructions are in the
+**Installing for the first time?** The instructions are in the
 [README](https://github.com/vicwomg/pikaraoke#quick-install), which has one-line
 installers for Linux, macOS and Windows. Come back here once it runs.
 
-**Something not working?** Start with the [FAQ](FAQ) for how a feature is meant
-to behave, then [Troubleshooting](Troubleshooting) for when it misbehaves.
+**Wondering how something works?** The [FAQ](FAQ) is the closest thing to a
+manual — fifty-odd questions on the song library, queueing, sessions and play
+history, KJ mode, the splash screen and admin controls.
 
-### What is here
+**Something actually broken?** [Troubleshooting](Troubleshooting) keeps the
+Raspberry Pi problems in one half and everything else in the other.
 
-- **Install & deploy** — dedicated-machine setups: a
-  [Raspberry Pi OS Lite kiosk](Rpi-OS-Lite-Installation), a
-  [FullPageOS build](FullPageOS-kiosk), a
-  [server running on an Android phone](Android-via-Termux),
-  [launching on boot](Launching-pikaraoke-on-boot), and
-  [a domain of your own behind a reverse proxy](Reverse-Proxy-Domain-Setup-with-Docker).
-- **Screens & audio** — getting the picture and the sound where you want them:
-  [Chromecasts and TV browsers](Chromecast-guide), and
-  [fixing Bluetooth speaker lag](Bluetooth-Audio-Video-Sync).
-- **Contributing** — the [development guide](Pikaraoke-development-guide), and
-  [translating pikaraoke into your language](Translation-help-needed!).
-
-Every command line flag is listed on
+**Looking for a flag?** They are all on
 [Command line options](Command-line-options).
+
+There are also guides for dedicated Raspberry Pi and FullPageOS builds, running
+the server from an Android phone, casting to a TV, and fixing Bluetooth speaker
+lag.
+
+**Want to contribute?** The [development guide](Pikaraoke-development-guide)
+covers the setup, the tests and the PR conventions, and
+[translators are always wanted](Translation-help-needed!).
