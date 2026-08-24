@@ -5,7 +5,7 @@ all the places people have got it working.
 [README](https://github.com/vicwomg/pikaraoke#quick-install) — a one-line
 command on Linux and macOS, and on Windows either a
 [setup installer](https://github.com/vicwomg/pikaraoke/releases/latest) or a
-PowerShell one-liner. Come back here once it runs.
+PowerShell one-liner.
 
 **Wondering how something works?** The [FAQ](FAQ) is the closest thing to a
 manual, covering the song library, queueing, sessions and play history, KJ mode,
