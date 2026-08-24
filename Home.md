@@ -2,8 +2,10 @@ Welcome to the PiKaraoke wiki — guides, tips and tricks for running pikaraoke 
 all the places people have got it working.
 
 **Installing for the first time?** The instructions are in the
-[README](https://github.com/vicwomg/pikaraoke#quick-install), which has one-line
-installers for Linux, macOS and Windows. Come back here once it runs.
+[README](https://github.com/vicwomg/pikaraoke#quick-install) — a one-line
+command on Linux and macOS, and on Windows either a
+[setup installer](https://github.com/vicwomg/pikaraoke/releases/latest) or a
+PowerShell one-liner.
 
 **Wondering how something works?** The [FAQ](FAQ) is the closest thing to a
 manual, covering the song library, queueing, sessions and play history, KJ mode,
