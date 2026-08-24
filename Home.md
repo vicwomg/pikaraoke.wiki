@@ -1,5 +1,4 @@
-Welcome to the PiKaraoke wiki — guides, tips and tricks for running pikaraoke in
-all the places people have got it working.
+Welcome to the PiKaraoke wiki — guides, tips and tricks for running pikaraoke.
 
 **Installing for the first time?** The instructions are in the
 [README](https://github.com/vicwomg/pikaraoke#quick-install) — a one-line
