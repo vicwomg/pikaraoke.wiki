@@ -1,12 +1,12 @@
 ### PiKaraoke Wiki
 
-**Start here**
+**Basic Installation**
 
 - [Home](Home)
 - [Install PiKaraoke](https://github.com/vicwomg/pikaraoke#quick-install)
 - [Command line options](Command-line-options)
 
-**Install & deploy**
+**Advanced Installation**
 
 - [Raspberry Pi OS Lite](Rpi-OS-Lite-Installation)
 - [FullPageOS kiosk](FullPageOS-kiosk)
