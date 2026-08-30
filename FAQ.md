@@ -228,12 +228,6 @@ Yes. The singer field autocompletes from performers already in your play history
 
 ## Administration & Control
 
-### Who counts as an admin?
-
-With no admin password set, everyone on the network is an admin. That is the right default for a box on your own TV, and it means a fresh install works with nothing to configure.
-
-Set a password and the picture flips: you are the admin, and everyone else in the room is a singer. Singers keep the parts of PiKaraoke they need, and everything else asks for the password.
-
 ### How do I set an admin password?
 
 Open the **Settings** page and scroll to the **Admin** card. Type a password, press **Save password**, and it takes effect immediately -- no restart and no command-line flag. The device you set it from stays logged in; every other device is logged out and will need the password to get back in.
