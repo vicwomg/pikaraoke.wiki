@@ -228,9 +228,31 @@ Yes. The singer field autocompletes from performers already in your play history
 
 ## Administration & Control
 
-### Does PiKaraoke support admin password protection?
+### Who counts as an admin?
 
-Yes. Launch with `--admin-password <password>` to require authentication for admin-level actions. Protected actions include editing the queue order, controlling playback, renaming and deleting files, changing preferences, managing sessions, updating yt-dlp, and shutting down the system. Singers can still search, download, add songs to the queue, and read the play history without logging in.
+With no admin password set, everyone on the network is an admin. That is the right default for a box on your own TV, and it means a fresh install works with nothing to configure.
+
+Set a password and the picture flips: you are the admin, and everyone else in the room is a singer. Singers keep the parts of PiKaraoke they need, and everything else asks for the password.
+
+### How do I set an admin password?
+
+Open the **Settings** page and scroll to the **Admin** card. Type a password, press **Save password**, and it takes effect immediately -- no restart and no command-line flag. The device you set it from stays logged in; every other device is logged out and will need the password to get back in.
+
+Because everyone is an admin until a password exists, anyone in the room can reach that card on an unprotected install. Set yours before the guests arrive.
+
+You can also set it at startup with `--admin-password <password>`. The flag is saved rather than applied for that run only, so you never need to pass it twice.
+
+### How do I log in as admin?
+
+Open the **Settings** page. When a password is set and you are not logged in, an **Admin** card near the top of the page offers a password field -- enter it and press **Login**. The admin controls appear on the rest of the page once you are in.
+
+That device stays logged in for 90 days, or until you press **Log out** on the Settings page, or until the password is changed.
+
+### I have forgotten the admin password. How do I get back in?
+
+Restart PiKaraoke with `--admin-password <new-password>`. The flag overwrites whatever is stored, so it doubles as the reset. The old password cannot be recovered -- only a hash of it is kept.
+
+To remove the password entirely and go back to everyone being an admin, either press **Clear password** on the Settings page while logged in, or restart with a bare `--admin-password` and no value after it.
 
 ### Can the admin limit how many songs each singer can queue?
 
