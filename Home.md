@@ -7,16 +7,18 @@ command on Linux and macOS, and on Windows either a
 PowerShell one-liner.
 
 **Wondering how something works?** The [FAQ](FAQ) is the closest thing to a
-manual, covering the song library, queueing, sessions and play history, KJ mode,
-the splash screen and admin controls.
+manual. Connecting, finding songs and play history come first, then an admin
+section covering the queue on the night, the song library, sessions, the splash
+screen and audio.
 
 **Something actually broken?** [Troubleshooting](Troubleshooting) keeps the
 Raspberry Pi problems in one half and everything else in the other.
 
 **Want to change how it runs?** Most settings — the splash screen, the interface
 language, folder browsing, fair queuing — are on the Settings page in the web
-interface. [Command line options](Command-line-options) covers the ones
-fixed at launch, like the port, the file paths and the streaming format.
+interface. [Setting up the machine](Setting-up-the-machine) covers what is fixed
+at launch: headless mode, custom addresses, running more than one room, and the
+full list of command line options.
 
 There are also guides for dedicated Raspberry Pi and FullPageOS builds, running
 the server from an Android phone, casting to a TV, and fixing Bluetooth speaker
