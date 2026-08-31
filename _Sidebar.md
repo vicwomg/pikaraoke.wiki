@@ -4,7 +4,9 @@
 
 - [Home](Home)
 - [Install PiKaraoke](https://github.com/vicwomg/pikaraoke#quick-install)
-- [Command line options](Command-line-options)
+- [Setting up the machine](Setting-up-the-machine)
+  - [Common setups](Setting-up-the-machine#common-setups)
+  - [Command line options](Setting-up-the-machine#command-line-options)
 
 **Advanced Installation**
 
@@ -33,7 +35,6 @@
     - [Splash screen](FAQ#the-splash-screen)
     - [Audio and playback](FAQ#audio-and-playback-tuning)
     - [Maintenance](FAQ#maintenance)
-    - [Machine setup](FAQ#setting-up-the-machine)
 - [Troubleshooting](Troubleshooting)
   - [Raspberry Pi](Troubleshooting#raspberry-pi)
   - [General](Troubleshooting#general)
