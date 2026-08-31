@@ -1,3 +1,46 @@
+Everything on this page is set when PiKaraoke starts, so it needs access to the machine PiKaraoke runs on. The common cases are answered first; the full list of flags follows.
+
+## Common setups
+
+### Can I stop the machine going to sleep mid-song?
+
+Yes. Enable "Keep the server awake while PiKaraoke is running" on the Settings page, or pass `--keep-awake` at startup. This matters most in headless mode, where there is no local player window keeping the system awake.
+
+### Can I show a different address instead of the detected IP?
+
+Yes. Use `--url` to override the displayed address entirely -- include the port if you need one. Use `--prefer-hostname` to show the machine's hostname rather than its IP address; this relies on mDNS, which is not guaranteed to work on every LAN.
+
+### Can PiKaraoke run in headless/server-only mode?
+
+Yes. Launch with `--headless` (or `--hide-splash-screen`) to skip the splash screen and player window entirely. PiKaraoke runs as a web server only, which is useful on a remote machine, in Docker, or when you don't need a dedicated TV display.
+
+### Can I run multiple "rooms" on the same machine?
+
+Yes. Run multiple PiKaraoke instances on different ports, each an independent room with its own queue and library. Launch in headless mode with distinct ports:
+
+```sh
+pikaraoke --headless -p 5555 &
+pikaraoke --headless -p 6666 &
+```
+
+Singers connect to a room by navigating to its port (e.g. `http://<your-ip>:5555` or `http://<your-ip>:6666`). Each instance runs completely separately, down to a per-port QR code, so the two do not overwrite each other. Open the splash screen for a room at its `/splash` path.
+
+Give each instance its own `--config-file-path` if you want their preferences kept apart.
+
+### Can I run PiKaraoke behind a reverse proxy?
+
+Yes. Use `--base-path` to serve PiKaraoke under a URL prefix, for example `--base-path /karaoke`. PiKaraoke generates all its links with that prefix; the reverse proxy still has to do the actual path routing.
+
+### Is there an API?
+
+Yes. Start PiKaraoke with `--enable-swagger` and interactive API documentation is served at `/apidocs`.
+
+## Command line options
+
+<!-- PASTE THE EXISTING "Command line options" PAGE BODY HERE -->
+
+
+
 Run `pikaraoke --help` to see the options for the version you have installed.
 
 The snapshot below is from **version 1.23.0**, kept here so the flags are
