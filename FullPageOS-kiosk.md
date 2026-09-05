@@ -1,61 +1,56 @@
-This howto was written by @romeo1984. Original discussion post is [here](https://github.com/vicwomg/pikaraoke/discussions/406)
+Based on a how-to by @romeo1984. Original discussion post is [here](https://github.com/vicwomg/pikaraoke/discussions/406)
 
-*Instructions updated August 2026 for PiKaraoke 1.23.0. The hardware and OS versions below are from the original build and were last verified on hardware in October 2024.*
+*Instructions updated August 2026 for PiKaraoke 1.23.0. The hardware and OS versions listed under "Tested on" are from the original build and were last verified on hardware in October 2024.*
 
 ***
 
-So, I've been running PiKaraoke since it was first posted. It has undergone a necessary evaluation that allowed for ease of supportability and portability across platforms. My particular use case was to have a Pi device that was a dedicated karaoke machine that was easy to use and share with friends who also liked my parties and wanted to have their own device for their own parties. The original pikaraoke version can be installed on a server-only OS that output video directly to the video port on my pi4 device. I also have 65,000 CDG files that I had to have because there were a lot of obscure songs that don't have a more modern MP4 version out there on YouTube.
+FullPageOS is a Raspberry Pi image that boots straight into a full-screen Chromium session with no desktop. That makes it a good fit for a dedicated karaoke machine: the Pi powers on, PiKaraoke starts as a service, and the TV shows the splash screen with nothing else around it. Guests connect from their phones over your network.
 
-Because there are several people here who have the same use case as me, I decided to create this How-To that achieves both adaptability and functionality in line with what the code authors are trying to do here. I intend to care and feed this thread as long as I can keep up with code releases.
+This guide sets that up. The core setup is steps 1 to 8 and produces a working machine. Everything after that is optional and can be done in any order, or not at all.
 
-**What this How-To is NOT:**
-If you have a different requirement, then this is not a help board. Please seek your own solution. You can post your issue as long as you found a solution and you think others can benefit from it. As an example, WiFi configuration seems to be an on-going issue for some people. Being I use Ethernet, I a not interested in seeing issues about your WiFi configuration - Please use the "Issues" section.
+## What you need
 
-Here we go!
+**Required:**
 
-**My Requirements:**
-1. Pi 4
-2. Argon Case and Remote
-3. The device is hooked up to an HDMI port on my 65" TV full-time
-4. Use the 3.5mm headphone jack - Connected to an EQ and mixer, then to a stereo system
-5. Needs to play both MP4 and CDG files
-6. No system boot-up messages
-7. Party members can also access pikaraoke on my private network
-8. The device connects to Ethernet
-9. No Desktop Env
+- A Raspberry Pi 4 or better
+- A microSD card, or a USB SSD if your library is large
+- An HDMI connection to a TV or monitor
+- A wired or wireless network connection
+- Somewhere to put your songs, if you are bringing an existing library
 
-**Skills required:**
-1. Know how to install an OS onto a pi device
-2. Have an understanding of Linux
-3. Can use some SSH client
-4. Can use Nano or VI to edit files
+**Optional, depending on how you want to use it:**
 
-**My Bill of Materials:**
-1. Pi4 4 GB RAM
-2. Argon-1 Case
-3. Argon SSD add-on (They also have an NVE version)
-4. Argon Remote
-5. 500 GB SSD Stick (because I have 300GB in karaoke files)
+- **A USB SSD and an SSD case or HAT** if your library runs to tens or hundreds of gigabytes. A microSD card is fine for a smaller library or a download-as-you-go setup
+- **An Argon case** or similar, if you want a physical remote and fan control (see "Argon case: remote and fan")
+- **An amplifier, mixer or stereo** connected to the 3.5mm jack, if you do not want to use the TV's speakers (see "Audio through the headphone jack")
 
-**Versions**
-1. Platform == Raspberry Pi 4 Model B Rev 1.4
-2. PiKaraoke == 1.23.0 (the release these instructions target)
-3. OS == Debian 1:6.6.20-1+rpt1 (2024-03-07) (bookworm)
-4. chromium-browser == Chromium 122.0.6261.89 Built on Raspbian, running on Raspbian 12
-5. ffmpeg == 5.1.6-0+deb12u1+rpt1
-6. yt-dlp == installed by pip alongside PiKaraoke; 2026.07.04 or newer
+**Skills assumed:**
 
-**Upgrading from an older version of this guide?** Read the "Notes for people upgrading" section at the bottom first. PiKaraoke moved its config file and added a song database since this page was first written, and the service file below no longer runs as root.
+- Installing an OS image onto a Pi
+- Basic Linux command line
+- Connecting over SSH
+- Editing files with `nano` or `vi`
 
-## Steps
+**Tested on:**
+
+1. Raspberry Pi 4 Model B Rev 1.4
+2. PiKaraoke 1.23.0 (the release these instructions target)
+3. Debian 1:6.6.20-1+rpt1 (2024-03-07) (bookworm)
+4. Chromium 122.0.6261.89, built on Raspbian, running on Raspbian 12
+5. ffmpeg 5.1.6-0+deb12u1+rpt1
+6. yt-dlp, installed alongside PiKaraoke; 2026.07.04 or newer
+
+**Upgrading from an older version of this guide?** Read "Notes for people upgrading" at the bottom first. PiKaraoke moved its config file and added a song database since this page was first written, and the service file below no longer runs as root.
+
+## Core setup
 
 ### 1. Install the OS
 
-Switch the Pi-4 boot source from SD to USB.
+If you are booting from a USB SSD rather than a microSD card, switch the Pi's boot source from SD to USB first.
 
-Install the OS Image on the 500GB drive. FullPageOS Image from here: https://unofficialpi.org/Distros/FullPageOS/nightly/
+Write the FullPageOS image to your drive. Images are here: https://unofficialpi.org/Distros/FullPageOS/nightly/
 
-Get the IP address and SSH of the device. I use my networking system to see what new IP address is on my network.
+Find the Pi's IP address on your network and connect to it over SSH. Your router's client list is the usual place to look.
 
 ### 2. Update the OS then reboot
 
@@ -64,37 +59,35 @@ sudo apt-get update && sudo apt-get upgrade -y
 sudo reboot
 ```
 
-### 3. Install ffmpeg
+### 3. Install PiKaraoke
+
+Run the project's install script. It installs ffmpeg, a JavaScript runtime and PiKaraoke itself, so this one command covers everything:
 
 ```
-sudo apt-get install ffmpeg -y
+curl -fsSL https://raw.githubusercontent.com/vicwomg/pikaraoke/master/build_scripts/install/install.sh | bash
 ```
 
-### 4. Install PiKaraoke
+The JavaScript runtime is not optional. yt-dlp needs one to solve YouTube's player challenges, and without it your searches will work but some downloads will silently fail. The script installs Deno unless you already have Node.js, in which case it uses that.
 
-Follow the pikaraoke install instructions. Create a .venv directory in the homedir:
+PiKaraoke ends up at `~/.local/bin/pikaraoke`, which is the path the service file below uses. Re-running the same command later upgrades an existing installation.
 
-```
-python -m venv ~/.venv
-source ~/.venv/bin/activate
-pip install pikaraoke
-```
-
-### 5. Install a JavaScript runtime
-
-This is new and it is not optional. yt-dlp needs a JS runtime to solve YouTube's player challenges, and without one your searches will work but some downloads will silently fail. PiKaraoke accepts Deno, Node.js, Bun or QuickJS, and picks whichever it finds.
+**If you would rather not pipe a script into your shell,** do the same three things by hand. No virtual environment is needed — `uv tool install` isolates the package for you:
 
 ```
-sudo apt-get install nodejs -y
+sudo apt-get install ffmpeg nodejs -y
+curl -fsSL https://astral.sh/uv/install.sh | sh
+~/.local/bin/uv tool install pikaraoke
 ```
 
-To confirm PiKaraoke found it, check the startup log for a warning beginning "No js runtime is installed".
+The older version of this guide used a `venv` and `pip install pikaraoke`. That still works if you prefer it, but it needs the service file below to point at `/home/pi/.venv/bin/pikaraoke` instead, and upgrades become your job.
 
-### 6. Create the systemd service
+### 4. Create the systemd service
 
 ```
 sudo nano /etc/systemd/system/pikaraoke.service
 ```
+
+Replace `pi` with your username throughout if you created a different one:
 
 ```
 [Unit]
@@ -108,7 +101,7 @@ User=pi
 Group=pi
 WorkingDirectory=/home/pi
 Environment="HOME=/home/pi"
-ExecStart=/home/pi/.venv/bin/pikaraoke --headless --download-path /home/pi/pikaraoke-songs --enable-folder-browsing --keep-awake
+ExecStart=/home/pi/.local/bin/pikaraoke --headless
 Restart=always
 RestartSec=3
 
@@ -116,16 +109,17 @@ RestartSec=3
 WantedBy=multi-user.target
 ```
 
-What changed from the older version of this file, and why:
+Notes on the choices in that file:
 
-- **`User=pi`, not `User=root`.** PiKaraoke now keeps its config file, its song database and its generated cookie-signing secret in `~/.pikaraoke`. Running as root hides all of that in `/root/.pikaraoke`, where the `pi` user cannot reach it, and makes every downloaded song root-owned. The one thing you lose is the Shutdown and Reboot buttons in the web UI, which need root; the Argon remote and the physical button still work. If you would rather keep those buttons, set `User=root` and `Group=root` back, and just know your database lives in `/root/.pikaraoke`.
+- **`User=pi`, not `User=root`.** PiKaraoke keeps its config file, song database and generated cookie-signing secret in `~/.pikaraoke`. Running as root hides all of that in `/root/.pikaraoke`, where your normal user cannot reach it, and makes every downloaded song root-owned. The one thing you lose is the Shutdown and Reboot buttons in the web UI, which need root; the physical power button still works. If you would rather keep those buttons, set `User=root` and `Group=root` back, and know that your database lives in `/root/.pikaraoke`.
 - **`Environment="HOME=/home/pi"`** so `~/.pikaraoke` resolves. systemd does not always set `HOME` for a service user.
-- **No `--volume`.** Volume is now a stored preference. Set it once from the web UI and it survives reboots. Leaving `--volume 0.75` in this file overwrites your setting on every restart, which is maddening halfway through a party.
-- **No `--high-quality`.** Same reason, with a sting: PiKaraoke treats an absent on/off flag as "leave the stored value alone", so once `--high-quality` has run once it stays on, and removing it from this file will *not* turn it back off. Turn it on from the Settings page instead, where you can also turn it off.
-- **No `--admin-password`.** See step 9 - passing it here re-sets the password on every boot and logs out every device.
-- **`--enable-folder-browsing`** adds a Folders view to the Songs page, which is what you want if you keep CDG and YT in separate directories (step 14).
-- **`--keep-awake`** holds an idle inhibit so a long queue does not get interrupted by the system idling out. Worth having in headless mode, where there is no local player window doing it for you.
-- **`--headless`** still works and is still correct. It is an alias for `--hide-splash-screen`, and `pikaraoke --help` lists both.
+- **`--headless`** is an alias for `--hide-splash-screen`; `pikaraoke --help` lists both. It stops PiKaraoke launching its own browser, because FullPageOS provides the browser.
+- **`--headless` is the only option here, and that is deliberate.** Almost everything else on the command line is a stored preference with a control on the Settings page — volume, video quality, folder browsing, keep-awake, the screensaver timeout and the rest. Set those in the web UI, where they persist and can be changed mid-party from a phone. Options in this file are re-applied on every boot, so a value you set here overwrites whatever you changed in the UI last time.
+- **No `--download-path`.** On a Raspberry Pi, songs default to `~/pikaraoke-songs`, which with the `HOME` set above is `/home/pi/pikaraoke-songs`. The directory is created on first run. Add `--download-path /mnt/songs` (or wherever) **only** if your library lives somewhere else, such as a mounted SSD — that one is not a stored preference, so the service file is the only place it can go.
+
+There is one trap worth knowing if you ignore that advice. PiKaraoke reads an absent on/off flag as "leave the stored value alone", not as "off" — so once, say, `--high-quality` has run once, it stays on, and deleting it from this file will *not* turn it off again. Only the Settings page can.
+
+`--admin-password` is also best left out, for a different reason: see step 7.
 
 Install the service:
 
@@ -133,144 +127,184 @@ Install the service:
 sudo systemctl enable pikaraoke.service
 ```
 
-**Troubleshooting tip:** If you have to make changes to the pikaraoke.service file, you have to reload the service in order for the changes to load:
+**Tip:** after any change to the service file, reload systemd before restarting:
 
 ```
 sudo systemctl --system daemon-reload
 ```
 
-### 7. Point the kiosk at the splash page
+### 5. Point the kiosk at the splash page
 
 ```
 sudo nano /boot/firmware/fullpageos.txt
 ```
 
-Replace the default page with this:
+Replace the default page with:
 
 ```
 http://localhost:5555/splash?scale=2
 ```
 
-Two things to note.
+`?scale=` sizes the splash screen overlays — logo, QR code, session name, up-next box and score screen — without touching the video, so the video still fills the panel. On a large TV the defaults look small; start around `1.5` to `2` and adjust to taste. It takes decimals. Leave the parameter off entirely for the default size.
 
-The old version of this page used `?confirm=false`. **That does nothing now** - PiKaraoke tests the browser's autoplay policy itself and only shows the Confirm button if the test fails. The fix is a Chromium flag instead, in step 8a.
+If you are following an older copy of this guide, note that `?confirm=false` no longer does anything. PiKaraoke tests the browser's autoplay policy itself and only shows a Confirm button if the test fails. The fix for that is a Chromium flag, in the next step.
 
-`?scale=2` is the replacement for the old `--force-device-scale-factor` trick. It scales the logo, QR code, session name, up-next box and score screen without touching the video, so the video still fills the panel. Start at 2 on a 65" set and adjust to taste - it takes a decimal, so `1.5` and `2.5` are both fine.
-
-### 8. Chromium flags
+### 6. Chromium flags
 
 ```
 sudo nano ~/scripts/start_chromium_browser
 ```
 
-a. **Autoplay.** Add to the `flags=()` section:
+Add to the `flags=()` section:
 
 ```
 --autoplay-policy=no-user-gesture-required
+--disable-session-crashed-bubble
+--disable-infobars
+--disable-dev-shm-usage
 ```
 
-Without this, Chromium blocks the first video from playing and the splash screen sits there showing a Confirm button that nobody can click on a TV with no mouse. This is the same flag PiKaraoke passes when it launches its own browser on a desktop.
+These are the flags PiKaraoke passes when it launches its own browser, and each one removes something that would otherwise end up on your TV:
 
-b. If you used `--force-device-scale-factor=4.0` from the previous version of this guide, **remove it**. `?scale=` in step 7 does the same job better.
+- **`--autoplay-policy=no-user-gesture-required`** is the important one. Without it Chromium blocks the first video from playing and the splash screen sits there showing a Confirm button that nobody can click on a TV with no mouse.
+- **`--disable-session-crashed-bubble`** stops the "Restore pages?" prompt. A karaoke machine gets switched off at the wall, so Chromium thinks it crashed nearly every time it starts.
+- **`--disable-infobars`** suppresses the notification strips Chromium shows across the top of the page.
+- **`--disable-dev-shm-usage`** avoids Chromium's shared-memory crashes on a Pi, where `/dev/shm` is small. PiKaraoke adds this one only on Raspberry Pi hardware.
 
-### 9. Set an admin password
+Some of these may already be in the FullPageOS flags list; a duplicate is harmless.
 
-PiKaraoke now refuses host-only actions - player controls, song editing, shutdown - unless you are signed in as the admin. With no password set, everyone on your network is the admin, including whichever guest finds the reboot button.
+If you used `--force-device-scale-factor` from an older version of this guide, remove it. The `?scale=` parameter in step 5 does the same job without shrinking the video.
 
-Reboot into the web UI, go to Settings, and set the password there. It takes effect immediately and persists.
+### 7. Set an admin password
 
-Do not put `--admin-password` in the service file. It re-sets the password on every boot, which logs out every phone in the room, and it leaves the password sitting in plain text in a file anyone with SSH can read.
+PiKaraoke refuses host-only actions — player controls, song editing, shutdown — unless you are signed in as the admin. With no password set, everyone on your network is the admin, including whichever guest finds the reboot button.
 
-The splash screen on the TV keeps working without signing in - it is meant to be public.
+Open the web UI, go to Settings, and set the password there. It takes effect immediately and persists across restarts.
 
-### 10. First boot
+Do not put `--admin-password` in the service file. It re-sets the password on every boot, which logs out every phone in the room, and it leaves the password in plain text in a file anyone with SSH can read.
+
+The splash screen on the TV keeps working without signing in — it is meant to be public.
+
+While you are on the Settings page, turn on **Keep awake**. It holds an idle inhibit so a long queue is not interrupted by the machine idling out, which matters here because there is no local player window to keep it busy. Set the volume and anything else you want at the same time; it all persists.
+
+### 8. First boot
 
 ```
 sudo reboot
 ```
 
-**The first startup after installing or upgrading will take a while.** PiKaraoke scans your whole library into a database before the UI comes up. With 65,000 files on a USB SSD this is minutes, not seconds, and it happens once - later boots load instantly and sync in the background. Do not assume it has hung.
+**The first startup after installing or upgrading takes a while.** PiKaraoke scans your library into a database before the interface is ready. On a large library this is minutes rather than seconds, and it happens once — later boots load immediately and sync in the background. Do not assume it has hung.
 
-**Troubleshooting Tip:** If you turn on your pikaraoke device and the loading screen hangs, use SSH to query the service and logs to see what the error is:
+**At this point PiKaraoke should work.** Try searching for a song and playing it. If search returns results but downloads fail, go back to step 3.
+
+If the loading screen hangs, check the service over SSH:
 
 ```
 sudo service pikaraoke status
 journalctl -u pikaraoke.service
 ```
 
-**At this point, pikaraoke should work.** Try searching for a YouTube file to play. If search returns results but downloads fail, go back to step 5.
+Audio comes out of the TV over HDMI by default. If that is what you want, you are finished. The rest of this page is optional.
 
-### 11. Get the audio working
+## Optional: audio through the headphone jack
 
-a. Set the Audio Out to 3.5 Headphone Jack
+Only needed if you are running audio into an amplifier, mixer or stereo rather than using the TV's speakers.
+
+Select the headphone jack:
 
 ```
 sudo raspi-config
 ```
 
-`1 System Options -> S2 Audio -> 69 Headphones -> OK -> Finish`
+Go to `System Options` -> `Audio` and pick the headphone entry, then finish and reboot.
 
-b. Setup ALSA and default volume - The system volume needs to be set or you may experience your speakers overdriving if you try and adjust the karaoke volume in the application.
-
-Check devices by running this, because it may move depending on which OS or pi device you are using:
-
-```
-aplay -l
-```
-
-Look to see what device and subdevices the bcm2835 Headphones jack is on:
-
-```
-card 0: vc4hdmi0 [vc4-hdmi-0], device 0: MAI PCM i2s-hifi-0 [MAI PCM i2s-hifi-0]
-  Subdevices: 1/1
-  Subdevice #0: subdevice #0
-card 1: vc4hdmi1 [vc4-hdmi-1], device 0: MAI PCM i2s-hifi-0 [MAI PCM i2s-hifi-0]
-  Subdevices: 1/1
-  Subdevice #0: subdevice #0
-card 2: Headphones [bcm2835 Headphones], device 0: bcm2835 Headphones [bcm2835 Headphones] **<-- Card #2 Device #0**
-  Subdevices: 8/8
-  Subdevice #0: subdevice #0
-  Subdevice #1: subdevice #1
-  Subdevice #2: subdevice #2
-  Subdevice #3: subdevice #3
-  Subdevice #4: subdevice #4
-  Subdevice #5: subdevice #5
-  Subdevice #6: subdevice #6
-  Subdevice #7: subdevice #7
-```
-
-Edit the ALSA config to match the above settings:
-
-```
-sudo nano /usr/share/alsa/alsa.conf
-```
-
-```
-defaults.ctl.card 2
-defaults.pcm.card 2
-defaults.pcm.device 0
-defaults.pcm.subdevice 0
-```
-
-Install the PulseAudio utilities so we can set the default volume (your level may be different. Start with 70%):
-
-```
-sudo apt install pulseaudio -y
-sudo reboot
-```
-
-Set the volume:
+Then set the system volume. Do this before your first party — if the system level is at maximum, turning PiKaraoke up will overdrive your speakers rather than get louder. 70% is a reasonable starting point:
 
 ```
 amixer set Master 70%
 sudo alsactl store
 ```
 
-### 12. Change the loading page (optional)
+`alsactl store` writes the level so it survives a reboot. These tools come from `alsa-utils`, which is already installed.
 
-Here is my custom graphic. Click to download and transfer the "loading" graphic file via SCP to `/home/pi/loading.png`:
+**If the output does not stick to the jack**, ALSA is picking a different default card. Find the card number:
 
-![loading](https://github.com/user-attachments/assets/94713da7-2afd-4750-8a3c-9241667b08af)
+```
+aplay -l
+```
+
+Look for the `bcm2835 Headphones` entry and note its card number — commonly 2, but it moves between OS versions and Pi models. Then pin it:
+
+```
+sudo nano /etc/asound.conf
+```
+
+```
+defaults.ctl.card 2
+defaults.pcm.card 2
+defaults.pcm.device 0
+```
+
+Use `/etc/asound.conf`, not `/usr/share/alsa/alsa.conf`. The latter belongs to the `alsa-lib` package and your edits will be reverted the next time it updates.
+
+**PulseAudio is not needed for any of the above.** Install it only if you want `--enable-mic-passthrough`, which uses `pactl` to find microphones:
+
+```
+sudo apt install pulseaudio -y
+```
+
+## Optional: sharing your library over the network
+
+Useful if you have an existing collection to copy across, or want to add files from another computer later. Downloaded songs go to `/home/pi/pikaraoke-songs/` regardless.
+
+If you want to keep formats in separate folders, create them and turn on **Folder browsing** in Settings so they appear as a Folders view on the Songs page:
+
+```
+mkdir -p /home/pi/pikaraoke-songs/CDG /home/pi/pikaraoke-songs/YT
+```
+
+They are owned by your user already, and `force user` below makes Samba write as that user, so no permission changes are needed.
+
+```
+sudo apt-get install samba samba-common-bin
+sudo nano /etc/samba/smb.conf
+```
+
+Add:
+
+```
+	[karaoke]
+	comment = Karaoke library
+	path = /home/pi/pikaraoke-songs
+	browseable = yes
+	writeable = yes
+	guest ok = yes
+	force user = pi
+	create mask = 0664
+	directory mask = 0775
+```
+
+Set `force user` to whichever username you configured on the Pi.
+
+`guest ok = yes` means no password, which is fine on a home network and wrong on any network you do not control. Drop that line to require a Samba account instead, created with `sudo smbpasswd -a pi`.
+
+```
+sudo service smbd restart
+sudo service nmbd restart
+```
+
+From another computer, browse to `\\<ip>\karaoke` and sign in with your Pi username. PiKaraoke picks up new files in the background, so there is no need to restart it after a transfer.
+
+If you only needed Samba for a one-off transfer, you can disable it afterwards:
+
+```
+sudo systemctl disable smbd.service
+sudo systemctl disable nmbd.service
+```
+
+## Optional: a custom loading screen
+
+FullPageOS shows a background image while Chromium starts. To replace it, copy a PNG to `/home/pi/loading.png` and point the startup script at it:
 
 ```
 sudo nano /opt/custompios/scripts/run_onepageos
@@ -281,61 +315,15 @@ feh --bg-scale /home/pi/loading.png
 #feh --bg-center /opt/custompios/background.png
 ```
 
+An example, contributed by @romeo1984:
+
+![loading](https://github.com/user-attachments/assets/94713da7-2afd-4750-8a3c-9241667b08af)
+
 ![363741102-f77131ab-808d-481d-9d33-e375cf452075](https://github.com/user-attachments/assets/4a7d4714-f759-4405-b713-93f01605cdf6)
 
-### 13. Remove the Linux system messages when booting up
+## Optional: Argon case remote and fan
 
-```
-sudo nano /boot/firmware/cmdline.txt
-```
-
-Change: `consoleblank=1`
-
-### 14. Install the Samba share (optional)
-
-Note that the User will depend on your OS install. I like to organize my MP4s and CDGs in separate directories. Notice that the pikaraoke startup switch will send the downloaded MP4s to `/home/pi/pikaraoke-songs/`, and `--enable-folder-browsing` in step 6 is what makes those subdirectories browsable in the web UI.
-
-Create the directories and apply world permissions (this is for ease of functionality. You can tighten this down if you wish):
-
-```
-mkdir /home/pi/pikaraoke-songs/CDG
-mkdir /home/pi/pikaraoke-songs/YT
-sudo chmod 0777 /home/pi/pikaraoke-songs/CDG
-sudo chmod 0777 /home/pi/pikaraoke-songs/YT
-sudo chmod 0777 /home/pi/pikaraoke-songs/
-```
-
-```
-sudo apt-get install samba samba-common-bin
-sudo nano /etc/samba/smb.conf
-```
-
-Add the following section:
-
-```
-	[karaoke]
-	comment = Shared folder
-	path = /home/pi/pikaraoke-songs/
-	browseable = yes
-	writeable = yes
-	only guest = no
-	force user = pi **<-- This will be the user you configured in the OS that you have been signing in as**
-	create mask = 0777
-	directory mask = 0777
-	public = yes
-	guest ok = yes
-```
-
-```
-sudo service smbd restart
-sudo service nmbd restart
-```
-
-On your library computer, browse to `\\<ip>\karaoke`. Transfer your files using the share. Sign in as your pi username. In this case, it will be "pi". We will disable this service later.
-
-After a big transfer, PiKaraoke picks the new files up in the background; you do not need to restart it.
-
-### 15. Install ARGON utilities for the Remote and Fan (optional)
+Only applies if you are using an Argon case. It provides a fan controller and an infrared remote.
 
 ```
 wget https://download.argon40.com/argon1.sh
@@ -344,9 +332,31 @@ sudo ./argon1.sh
 sudo argon-config
 ```
 
-Set the remote and fan to the desired parameters.
+Set the remote and fan to your preference.
 
-### 16. Disable unnecessary services (some may not exist)
+## Optional: hide the boot messages
+
+For a machine that lives under a TV, the Linux boot text is worth suppressing:
+
+```
+sudo nano /boot/firmware/cmdline.txt
+```
+
+Add these to the existing options:
+
+```
+quiet loglevel=3 logo.nologo vt.global_cursor_default=0
+```
+
+`quiet` and `loglevel=3` suppress the kernel messages, `logo.nologo` removes the raspberry logos, and the last one hides the blinking cursor that otherwise sits on screen until Chromium starts.
+
+**`cmdline.txt` must stay a single line.** Append to the end of the existing line, separated by spaces — a stray newline stops the Pi booting.
+
+Older versions of this guide used `consoleblank=1`, which blanks the console after a second rather than suppressing the messages. It works, but you see the text first.
+
+## Optional: disable unused services
+
+Trims things a karaoke machine does not need. Some may not exist on your image, and the errors are harmless:
 
 ```
 sudo systemctl disable lighttpd.service
@@ -354,7 +364,7 @@ sudo systemctl disable bluetooth.service
 sudo systemctl disable x11vnc.service
 ```
 
-(This is a work around that corrects a bug in the OS build)
+Disabling `x11vnc` can leave the image without an autologin. This works around it:
 
 ```
 sudo mkdir -p /var/lib/userconf-pi
@@ -368,18 +378,18 @@ sudo systemctl disable printing.service
 sudo systemctl disable splashscreen.service
 ```
 
-(After your file transfer is complete)
+## Notes for people upgrading from an older version of this guide
+
+**Upgrading PiKaraoke itself** is one command, if you installed it as in step 3:
 
 ```
-sudo systemctl disable smbd.service
-sudo systemctl disable nmbd.service
+uv tool upgrade pikaraoke
+sudo systemctl restart pikaraoke
 ```
 
-### 17. That's it! Reboot and see if everything works
+Re-running the install script from step 3 does the same thing.
 
-![366640863-9b338e65-e08a-4689-97df-d4ca71d3db6c](https://github.com/user-attachments/assets/d0b9629b-6b75-4bcc-b42d-7862028880cf)
-
-## Notes for people upgrading from the older version of this guide
+**If you are moving off a `venv` installation,** install with step 3, point `ExecStart` at `/home/pi/.local/bin/pikaraoke`, and delete `~/.venv` once it works. Your songs and settings are untouched — they live in `~/pikaraoke-songs` and `~/.pikaraoke`, not in the virtual environment.
 
 **Your config moved.** PiKaraoke keeps `config.ini` and its song database in `~/.pikaraoke` now, not in the working directory. It migrates an old `config.ini` automatically the first time it starts, but only for the user it runs as.
 
@@ -392,6 +402,8 @@ sudo chown -R pi:pi /home/pi/.pikaraoke /home/pi/pikaraoke-songs
 sudo systemctl start pikaraoke
 ```
 
-**Streaming format changed.** The default is now HLS, which is easier on a Pi. If you hit playback trouble that you did not have before, `--streaming-format mp4` puts the old behaviour back.
+**Streaming format changed.** The default is now HLS, which is easier on a Pi. If you hit playback trouble you did not have before, `--streaming-format mp4` restores the old behaviour.
 
-**Other flags worth knowing about**, all settable from the Settings page rather than the service file: `--screensaver-timeout` (default 300s, `0` disables it), `--show-splash-clock`, `--hide-url` and `--hide-overlay` for a cleaner TV, and `--enable-mic-passthrough` if you want singers to hear themselves through the Pi rather than through your mixer. Run `pikaraoke --help` for the full list, which is a lot longer than it was in 1.5.1.
+**Other options worth knowing about.** Most are on the Settings page rather than the service file: the screensaver timeout (default 300s, `0` disables it), the splash clock, and hiding the URL or the on-screen overlays for a cleaner TV.
+
+One exception: `--enable-mic-passthrough`, if you want singers to hear themselves through the Pi rather than through a mixer, is experimental and deliberately not stored — it has to be passed in the service file each run. Run `pikaraoke --help` for the full list.
