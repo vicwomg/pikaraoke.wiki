@@ -4,17 +4,19 @@ This is a single-owner project. Contributions should prioritize code clarity and
 
 ### Start with an issue
 
-Raise an issue and let it be discussed before writing code. Every PR is reviewed by one person, and reviewing properly - reading the diff, checking it against the rest of the codebase, testing it - takes real time whether or not the change is ultimately wanted. Unsolicited PRs, however well built, usually get closed: not because the code is bad, but because the idea was never agreed or duplicates work already underway. An issue costs you an afternoon and the maintainer a few minutes; a rejected PR costs you a weekend and the maintainer an evening.
+Raise an issue and let it be discussed before writing code. Unsolicited PRs, however well built, usually get closed: not because the code is bad, but because the idea was never agreed or duplicates work already underway. An issue costs you an afternoon and the maintainer a few minutes; a rejected PR costs you a weekend and the maintainer an evening.
 
 The issue should answer four questions.
 
-**Who benefits, and what can they do afterwards that they can't do today?** Name a real person - the host, a guest in the room, whoever maintains the code. "Improves security" and "more maintainable" aren't answers on their own. Not every improvement is worth making: code that works but serves no practical need still costs time to review, maintain and understand.
+**Who benefits, and what can they do afterwards that they can't do today?** Name a real person - the host, a guest in the room, whoever maintains the code. "Improves security" and "more maintainable" aren't answers on their own.
 
 **What is it costing them now?** A bug users hit, a feature that was requested, friction that's actually slowing the project down. Concrete, not theoretical.
 
-**Does it already exist?** This project spans Python backend, Jinja templates and client-side JavaScript, so the same concern - cleaning a song title, querying an API, checking a permission - may already be handled in a different layer. Search the codebase, and check open PRs. New code should consolidate or extend what exists, not sit alongside it.
+**Does it already exist?** This project spans Python backend, Jinja templates and client-side JavaScript, so the same concern - cleaning a song title, checking a permission - may already be handled in a different layer. Search the codebase, and check open PRs. New code should consolidate or extend what exists, not sit alongside it.
 
 **What is the plan?** Roughly what changes and by how much, so the shape can be agreed before anyone writes code.
+
+Use the issue templates: they prompt for the platform and reproduction detail a maintainer would otherwise have to ask for. Keep the body to the argument and put the evidence - logs, measurement tables, diffs, command output - in a follow-up comment, or the one number that mattered gets skimmed past with the rest.
 
 ### Keep the scope to one issue
 
@@ -22,12 +24,7 @@ PRs are squash-merged, so unrelated changes lose their context in release notes.
 
 ## Setting up
 
-The Pikaraoke project utilizes `uv` for dependency management and local development.
-
-- Install uv: [uv](https://github.com/astral-sh/uv)
-- Git clone this repo
-
-From the pikaraoke directory:
+Pikaraoke uses [uv](https://github.com/astral-sh/uv) for dependency management and local development. Install it, clone this repo, then from the pikaraoke directory:
 
 ```
 # Install all dependencies and run pikaraoke from the local codebase
@@ -52,23 +49,20 @@ uv run pikaraoke
 - PEP 8, Black (100 char line length), isort, pycln
 - Type hints required, using modern syntax (`str | None`). Python 3.10+ is the minimum, so `from __future__ import annotations` is not needed in new code.
 - Concise docstrings for public APIs - explain "why", not "how"
+- Comments say what the code cannot: a measured number, a rejected alternative, a platform quirk. State it once, at the definition, and prune any comment an edit makes wrong.
 - Pre-commit will catch most formatting issues automatically
 
 ## Before you push
 
 ### Pre-commit checks
 
-Commits that do not meet the code quality requirements will be rejected by CI and slow down the PR process.
-
-Before committing, run code-quality checks with:
+CI rejects commits that fail the code-quality gates, so run them first - they auto-fix where they can:
 
 ```
 uv run pre-commit run --config code_quality/.pre-commit-config.yaml --all-files
 ```
 
-This should auto-fix where it can.
-
-You can also configure the project to always run the pre-commit hooks with:
+To run them on every commit automatically:
 
 ```
 pre-commit install --config code_quality/.pre-commit-config.yaml
@@ -86,48 +80,45 @@ If your change affects behavior, add or update tests to cover it. Mock external 
 
 ### Commit messages
 
-Commit messages must follow the commitlint format. This guide by [arunkumarvallal](https://arunkumarvallal.medium.com/become-a-pro-at-commit-messages-using-commitlint-56dab86333b3) is a good guideline for how to write good commitlint messages.
-
-At a minimum, this is `<type>: <description>`
-
-Examples:
+Commit messages must follow the commitlint format, `<type>: <description>`. See [this guide by arunkumarvallal](https://arunkumarvallal.medium.com/become-a-pro-at-commit-messages-using-commitlint-56dab86333b3) for the conventions.
 
 ```
 build: update npm dependency
+chore: update the pre-commit hook revisions
 ci: add circleci configuration file
 docs: fix typo in foo.md and bar.md
-perf: optimize database query for faster response times
 feat: allow provided config object to extend other configs
 fix: resolve issue with incorrect data rendering
+perf: optimize database query for faster response times
 refactor: reorganize code structure for better readability
 style: format code according to Prettier standards
 test: add unit tests for user authentication
 ```
 
-Only the types above are valid. Anything else - `security:`, `hotfix:`, `update:` - is rejected. Commitlint runs in CI only, so pre-commit won't warn you locally.
+Those types and `revert` are the only valid ones. Anything else - `security:`, `hotfix:`, `update:` - is rejected. Commitlint runs in CI only, so pre-commit won't warn you locally.
+
+`feat`, `fix`, `perf` and `docs` reach the release notes; the rest are hidden. Use `chore` for repo housekeeping no user will ever read about.
 
 ## Opening the PR
 
-Link the issue the PR implements. The description should carry:
+Link the issue the PR implements. The title becomes the squash-merge subject, `<title> (#N)`, so it has to be a valid commitlint header on its own - a leading Markdown `# ` turns the whole subject into a comment, fails commitlint, and drops the commit from the changelog.
+
+The description should carry:
 
 - One line on who benefits and what changes for them.
 - One bullet per change, saying what moved and why.
 - A test plan: a short checklist of what you actually ran, specific to this change.
 
-On the test plan - a copied or generic checklist is worse than none. Ticking "no functional regression" without having run anything tells a reviewer nothing, and costs you the benefit of the doubt on everything else in the PR. "Set an admin password, confirmed the control still worked; retried in a private window with no session, confirmed it was refused" is worth more than any number of ticks.
+A copied or generic checklist is worse than none. "Set an admin password, confirmed the control still worked; retried in a private window with no session, confirmed it was refused" is worth more than any number of ticks beside "no functional regression". Don't list `uv run pytest` or the pre-commit run either - CI runs both on every push, so the checklist is for what you did by hand.
 
-Upon approval, PRs will be squashed into a single commit, which will include a proper commitlint message. PRs will be squashed and merged to master for the next release.
+On approval the PR is squashed into a single commit on master, for the next release.
 
 ## Release process
 
-For the maintainer.
-
-### Release checklist
-
-Before proceeding with a release, consider:
+For the maintainer. Before releasing, consider:
 
 - [ ] Do translations need updating?
 - [ ] Do you need to bump the minimum yt-dlp version?
 - [ ] Are there dependabot updates that should be included?
 
-When the master branch is deemed ready, the admin will fire off a release from the `Actions tab > release-please > Run workflow`. This creates a release PR with the changelist. Review it, then merge. Then run the same workflow again, and Github actions will handle all the releasing to PyPi, docker, and creating a new release page summary in Github.
+When master is ready, fire off a release from `Actions tab > release-please > Run workflow`. This creates a release PR with the changelist; review it, then merge. Run the same workflow again and Github actions handles the releasing to PyPi and docker, and creates the new release page summary.
