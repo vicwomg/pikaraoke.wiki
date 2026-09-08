@@ -1,10 +1,19 @@
 This is a single-owner project. Contributions should prioritize code clarity and simplicity over flexibility - the maintainer needs to read, understand, and modify every line.
 
+## Length and clarity
+
+Code comments, issues and PR descriptions follow one rule: say what the reader needs in order to act, then stop. Re-read before you post, and delete every sentence that would not change what they do.
+
+- Ceilings, not targets: two sentences for a comment, and most code needs none; 250 words for an issue or PR description.
+- One sentence per bullet. Anything that enumerates - changes made, findings, steps - is a list, not a paragraph.
+- Evidence - logs, measurement tables, diffs, command output - goes in a follow-up comment. Carry the one number that makes the argument into the body and leave the rest below.
+- Say what the code or the diff cannot. A comment restating the line above it, or a bullet restating its own heading, is noise.
+
 ## Before you start
 
 ### Start with an issue
 
-Raise an issue and let it be discussed before writing code. Unsolicited PRs, however well built, usually get closed: not because the code is bad, but because the idea was never agreed or duplicates work already underway. An issue costs you an afternoon and the maintainer a few minutes; a rejected PR costs you a weekend and the maintainer an evening.
+Raise an issue and let it be discussed before writing code. Unsolicited PRs usually get closed - not because the code is bad, but because the idea was never agreed or duplicates work underway. An issue costs you an afternoon and the maintainer a few minutes; a rejected PR costs you a weekend and the maintainer an evening.
 
 The issue should answer four questions.
 
@@ -12,15 +21,15 @@ The issue should answer four questions.
 
 **What is it costing them now?** A bug users hit, a feature that was requested, friction that's actually slowing the project down. Concrete, not theoretical.
 
-**Does it already exist?** This project spans Python backend, Jinja templates and client-side JavaScript, so the same concern - cleaning a song title, checking a permission - may already be handled in a different layer. Search the codebase, and check open PRs. New code should consolidate or extend what exists, not sit alongside it.
+**Does it already exist?** The project spans Python, Jinja templates and client-side JavaScript, so the same concern - cleaning a song title, checking a permission - may already be handled in another layer. Search the codebase and the open PRs. New code should extend what exists, not sit alongside it.
 
 **What is the plan?** Roughly what changes and by how much, so the shape can be agreed before anyone writes code.
 
-Use the issue templates: they prompt for the platform and reproduction detail a maintainer would otherwise have to ask for. Keep the body to the argument and put the evidence - logs, measurement tables, diffs, command output - in a follow-up comment, or the one number that mattered gets skimmed past with the rest.
+Use the issue templates: they prompt for the platform and reproduction detail a maintainer would otherwise have to ask for.
 
 ### Keep the scope to one issue
 
-PRs are squash-merged, so unrelated changes lose their context in release notes. If you spot something worth improving outside your PR's scope, open a separate issue rather than bundling it in.
+PRs are squash-merged, so unrelated changes lose their context in the release notes. Anything worth improving outside your PR's scope goes in a separate issue.
 
 ## Setting up
 
@@ -35,22 +44,19 @@ uv run pikaraoke
 
 ### Code expectations
 
-- Only modify what's needed for the task at hand
+- Only modify what's needed for the task at hand, and don't refactor nearby code "while you're in the area"
 - Solve the problem as directly as possible - prefer straightforward code over clever or generic solutions
-- Don't refactor nearby code "while you're in the area"
 - Don't add error handling, abstractions, or configurability beyond what the change requires
 - Apply the rule of three: don't extract a helper or abstraction until a pattern appears three times
-- Delete dead code - don't comment it out
-- Don't leave debug prints, TODOs, or commented-out code in your PR
+- Delete dead code rather than commenting it out, and don't leave debug prints or TODOs behind
 - If your change is security-related, read `pikaraoke/lib/auth.py` and `pikaraoke/lib/admin_auth.py` first. Authorization is already default-closed: every route is refused unless marked `@public`. Extend that model rather than adding a second one alongside it.
 
 ### Style
 
-- PEP 8, Black (100 char line length), isort, pycln
+- PEP 8, Black (100 char line length), isort, pycln - pre-commit catches most of it automatically
 - Type hints required, using modern syntax (`str | None`). Python 3.10+ is the minimum, so `from __future__ import annotations` is not needed in new code.
 - Concise docstrings for public APIs - explain "why", not "how"
-- Comments say what the code cannot: a measured number, a rejected alternative, a platform quirk. State it once, at the definition, and prune any comment an edit makes wrong.
-- Pre-commit will catch most formatting issues automatically
+- A comment earns its place with a measured number, a rejected alternative, or a platform quirk. State it once, at the definition, and prune any comment an edit makes wrong.
 
 ## Before you push
 
@@ -76,7 +82,7 @@ All tests must pass before submitting a PR:
 uv run pytest
 ```
 
-If your change affects behavior, add or update tests to cover it. Mock external I/O and subprocess calls - don't rely on network access or file system side effects in tests.
+If your change affects behavior, add or update tests to cover it. Mock external I/O and subprocess calls - don't rely on network access or file system side effects.
 
 ### Commit messages
 
@@ -95,13 +101,13 @@ style: format code according to Prettier standards
 test: add unit tests for user authentication
 ```
 
-Those types and `revert` are the only valid ones. Anything else - `security:`, `hotfix:`, `update:` - is rejected. Commitlint runs in CI only, so pre-commit won't warn you locally.
+Those types and `revert` are the only valid ones; anything else - `security:`, `hotfix:`, `update:` - is rejected. Commitlint runs in CI only, so pre-commit won't warn you locally.
 
 `feat`, `fix`, `perf` and `docs` reach the release notes; the rest are hidden. Use `chore` for repo housekeeping no user will ever read about.
 
 ## Opening the PR
 
-Link the issue the PR implements. The title becomes the squash-merge subject, `<title> (#N)`, so it has to be a valid commitlint header on its own - a leading Markdown `# ` turns the whole subject into a comment, fails commitlint, and drops the commit from the changelog.
+Link the issue the PR implements. The title becomes the squash-merge subject, `<title> (#N)`, so it has to be a valid commitlint header on its own - a leading Markdown `# ` comments the whole subject out, fails commitlint, and drops the commit from the changelog.
 
 The description should carry:
 
