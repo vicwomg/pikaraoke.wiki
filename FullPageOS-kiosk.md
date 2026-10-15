@@ -30,10 +30,10 @@ If you are booting from a USB SSD, switch the Pi's boot source from SD to USB fi
 
 Write the latest **stable** FullPageOS image to your drive, either:
 
-- **with Raspberry Pi Imager** (easiest): choose `FullPageOS (RC) 64-bit` from the `Other Specific-purpose OS --> Digital Signage and Kiosks` list. Imager also lets you set the username, Wi-Fi and SSH before first boot.
+- **with Raspberry Pi Imager** (easiest): choose `FullPageOS (Stable)` from the `Other Specific-purpose OS --> Digital Signage and Kiosks` list. Imager also lets you set the username, Wi-Fi and SSH before first boot.
 - **by hand**: download the release marked **Latest** on the [[FullPageOS releases page](https://github.com/guysoft/FullPageOS/releases/latest)](https://github.com/guysoft/FullPageOS/releases/latest), which links the image and its checksum.
 
-Avoid the `nightly/` builds (untested or pre-release) and the `no-acceleration` variant (it makes video choppy on a Pi 4 or 5).
+Avoid the `nightly/` and `rc/` builds (untested or pre-release) and the `no-acceleration` variant (it makes video choppy on a Pi 4 or 5).
 
 Find the Pi's IP address in your router's client list and connect over SSH.
 
@@ -44,25 +44,9 @@ sudo apt-get update && sudo apt-get upgrade -y
 sudo reboot
 ```
 
-### 3. Install PiKaraoke
-
-Run the project's install script. It installs ffmpeg, a JavaScript runtime and PiKaraoke:
-
-```
-curl -fsSL https://raw.githubusercontent.com/vicwomg/pikaraoke/master/build_scripts/install/install.sh | bash
-```
-
-Answer **n** when it offers desktop shortcuts; FullPageOS has no desktop.
-
-yt-dlp needs the JavaScript runtime to solve YouTube's player challenges; without it searches work but some downloads silently fail. The script installs Deno into `~/.deno/bin` unless Node.js is already present. PiKaraoke ends up at `~/.local/bin/pikaraoke`. Re-running the command later upgrades it.
-
-**To install by hand instead:**
-
-```
-sudo apt-get install ffmpeg nodejs -y
+sudo apt-get install ffmpeg nodejs python3-dev gcc -y
 curl -fsSL https://astral.sh/uv/install.sh | sh
 ~/.local/bin/uv tool install pikaraoke
-```
 
 ### 4. Create the systemd service
 
