@@ -30,7 +30,7 @@ If you are booting from a USB SSD, switch the Pi's boot source from SD to USB fi
 
 Write the latest **stable** FullPageOS image to your drive, either:
 
-- **with Raspberry Pi Imager** (easiest): choose FullPageOS from the third-party OS list. Imager also lets you set the username, Wi-Fi and SSH before first boot.
+- **with Raspberry Pi Imager** (easiest): choose FullPageOS from the "Other Specific-purpose OS --> Digital Signage and Kiosks" list. Imager also lets you set the username, Wi-Fi and SSH before first boot.
 - **by hand**: download the release marked **Latest** on the [[FullPageOS releases page](https://github.com/guysoft/FullPageOS/releases/latest)](https://github.com/guysoft/FullPageOS/releases/latest), which links the image and its checksum.
 
 Avoid the `nightly/` and `rc/` builds (untested or pre-release) and the `no-acceleration` variant (it makes video choppy on a Pi 4 or 5).
