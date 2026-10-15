@@ -44,9 +44,17 @@ sudo apt-get update && sudo apt-get upgrade -y
 sudo reboot
 ```
 
+### 3. Install PiKaraoke
+
+The current stable FullPageOS image is 32-bit, and on it the one-line installer can't finish: psutil has no 32-bit wheel so it must be compiled, and Deno ships no 32-bit build. Install by hand instead:
+
+```
 sudo apt-get install ffmpeg nodejs python3-dev gcc -y
 curl -fsSL https://astral.sh/uv/install.sh | sh
 ~/.local/bin/uv tool install pikaraoke
+```
+
+ffmpeg and nodejs are the runtime dependencies — Node is the JavaScript runtime yt-dlp uses to solve YouTube's player challenges, and without it searches work but some downloads silently fail. python3-dev and gcc let psutil build from source, which takes a few minutes the first time. PiKaraoke installs to ~/.local/bin/pikaraoke; re-run the last line later to upgrade it.
 
 ### 4. Create the systemd service
 
