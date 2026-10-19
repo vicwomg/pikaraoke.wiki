@@ -24,6 +24,6 @@ There are also guides for dedicated Raspberry Pi and FullPageOS builds, running
 the server from an Android phone, casting to a TV, and fixing Bluetooth speaker
 lag.
 
-**Want to contribute?** The [development guide](Pikaraoke-development-guide)
+**Want to contribute?** The [development guide](https://github.com/vicwomg/pikaraoke/blob/master/docs/development.md)
 covers the setup, the tests and the PR conventions, and
 [translators are always wanted](Translation-help-needed!).
