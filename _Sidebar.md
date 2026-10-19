@@ -41,5 +41,5 @@
 
 **Contributing**
 
-- [Development guide](Pikaraoke-development-guide)
+- [Development guide](https://github.com/vicwomg/pikaraoke/blob/master/docs/development.md)
 - [Translations](Translation-help-needed!)
