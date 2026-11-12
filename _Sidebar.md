@@ -12,7 +12,6 @@
 
 - [Raspberry Pi OS Lite Kiosk](Rpi-OS-Lite-Kiosk)
 - [FullPageOS kiosk](FullPageOS-kiosk)
-- [labwc kiosk](labwc-kiosk)
 - [Android via Termux](Android-via-Termux)
 - [Launching on boot](Launching-pikaraoke-on-boot)
 - [Reverse proxy with Docker](Reverse-Proxy-Domain-Setup-with-Docker)
