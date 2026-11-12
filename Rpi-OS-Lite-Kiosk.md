@@ -24,7 +24,7 @@ sudo apt upgrade -y
 These packages provide a minimal X11 session and a browser for the PiKaraoke UI. They are not installed by the PiKaraoke installer, so you need them manually.
 
 ```bash
-sudo apt-get install --no-install-recommends xserver-xorg xinit openbox chromium -y
+sudo apt-get install --no-install-recommends xserver-xorg xinit openbox chromium unclutter-xfixes -y
 ```
 
 > **Note:** On older Bookworm images, the package may be called `chromium-browser` instead of `chromium`. If the above fails, try `chromium-browser`.
@@ -86,10 +86,10 @@ openbox-session &
 pikaraoke --headless &
 
 # Wait for the server to start
-sleep 5
+until curl -sf http://localhost:5555/ >/dev/null; do sleep 1; done
 
 # Launch Chromium in kiosk mode pointing at PiKaraoke splash screen
-chromium --kiosk --noerrdialogs --disable-infobars --no-first-run \
+unclutter --timeout 1 --start-hidden & chromium --kiosk --noerrdialogs --disable-infobars --no-first-run \
     --disable-session-crashed-bubble --disable-features=TranslateUI \
     --autoplay-policy=no-user-gesture-required \
     --disable-gpu-compositing --disable-dev-shm-usage \
