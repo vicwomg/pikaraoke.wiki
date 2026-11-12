@@ -117,7 +117,7 @@ exec cage -- "$CHROMIUM" \
     --disable-session-crashed-bubble \
     --disable-infobars \
     --disable-dev-shm-usage \
-    --app=http://127.0.0.1:5555/splash?scale=2
+    --app=http://127.0.0.1:5555/splash
 ```
 
 Make it runnable:
