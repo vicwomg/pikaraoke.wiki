@@ -1,4 +1,4 @@
-Turn a Raspberry Pi into a dedicated PiKaraoke machine that boots straight to the splash screen on your TV. This is an alternative to the [FullPageOS kiosk](FullPageOS-kiosk) guide that runs on a normal, trusted 64-bit Raspberry Pi OS instead of the 32-bit FullPageOS image.
+Turn a Raspberry Pi into a dedicated PiKaraoke machine that boots straight to the splash screen on your TV.
 
 You will type a handful of commands over SSH. You can copy and paste each block as-is. The commands assume the default user `pi`; if you chose a different username, use yours wherever you see `pi`.
 
