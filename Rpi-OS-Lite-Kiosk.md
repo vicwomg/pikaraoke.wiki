@@ -1,5 +1,3 @@
-# RPi OS Lite Installation
-
 > Tutorial originally by @lvmasterrj from [discussion #430](https://github.com/vicwomg/pikaraoke/discussions/430). Updated March 2026.
 
 This guide runs PiKaraoke in kiosk mode using **Raspberry Pi OS Bookworm Lite** (no desktop environment), reducing resource consumption on lower-end Pi hardware (3B+ and up).
