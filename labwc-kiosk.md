@@ -1,4 +1,4 @@
-Turn a Raspberry Pi into a dedicated PiKaraoke machine that boots straight to the splash screen on your TV.
+Turn a Raspberry Pi into a dedicated PiKaraoke machine that boots straight to the splash screen on your TV. This is an alternative to the [FullPageOS kiosk](FullPageOS-kiosk) guide that runs on a normal, trusted 64-bit Raspberry Pi OS instead of the 32-bit FullPageOS image. It uses labwc, the Wayland compositor that current Raspberry Pi OS ships by default, to show the splash fullscreen.
 
 You will type a handful of commands over SSH. You can copy and paste each block as-is. The commands assume the default user `pi`; if you chose a different username, use yours wherever you see `pi`.
 
@@ -26,19 +26,22 @@ Find the Pi's address in your router's list of connected devices, then connect t
 ssh pi@<the Pi's address>
 ```
 
-## 2. Install the kiosk browser
+## 2. Install the kiosk compositor and browser
 
 Paste this in. It updates the Pi, installs the kiosk software, and reboots:
 
 ```
 sudo apt-get update && sudo apt-get full-upgrade -y
-sudo apt-get install -y cage xwayland
+sudo apt-get install -y labwc xwayland wtype
 sudo apt-get install -y chromium-browser || sudo apt-get install -y chromium
 sudo usermod -aG input,tty pi
 sudo reboot
 ```
 
-`cage` fills the whole TV screen with a single app; Chromium is the browser it shows, and `xwayland` lets Chromium draw reliably on the Pi (explained in step 5). The browser's package is named `chromium-browser` on some Raspberry Pi OS versions and just `chromium` on others, so that line installs whichever one your Pi has. (Nothing to choose; it sorts itself out.)
+- `labwc` is the Wayland compositor that fills the TV with a single app. It is the same one current Raspberry Pi OS uses for its desktop, so it is well supported on the Pi.
+- `xwayland` lets Chromium draw reliably on the Pi (explained in step 5).
+- `wtype` is a tiny tool used in step 5 to hide the mouse pointer.
+- Chromium is the browser. Its package is named `chromium-browser` on some Raspberry Pi OS versions and just `chromium` on others, so that line installs whichever one your Pi has. (Nothing to choose; it sorts itself out.)
 
 Wait a minute for the reboot, then SSH back in.
 
@@ -83,7 +86,7 @@ RestartSec=3
 WantedBy=multi-user.target
 ```
 
-`--headless` tells PiKaraoke not to open its own browser, because Cage opens one for it. Turn it on:
+`--headless` tells PiKaraoke not to open its own browser, because the kiosk opens one for it. Turn the service on:
 
 ```
 sudo systemctl enable pikaraoke.service
@@ -91,7 +94,9 @@ sudo systemctl enable pikaraoke.service
 
 ## 5. Make the splash screen appear on the TV
 
-Create the launch script:
+This has three small parts: a script that opens the splash, two labwc config files that launch that script and hide the mouse pointer, and the autologin that starts labwc on boot.
+
+### 5a. The launch script
 
 ```
 nano /home/pi/kiosk.sh
@@ -101,7 +106,7 @@ Paste this in, then save and exit (`Ctrl+O`, `Enter`, `Ctrl+X`):
 
 ```
 #!/bin/bash
-# Wait until PiKaraoke is ready, then show it fullscreen on the TV.
+# Wait until PiKaraoke is ready, then open it fullscreen on the TV.
 until curl -sf http://127.0.0.1:5555/ >/dev/null; do
     sleep 2
 done
@@ -109,7 +114,7 @@ done
 # Use whichever Chromium this Pi has (the package name varies).
 CHROMIUM=$(command -v chromium-browser || command -v chromium)
 
-exec cage -- "$CHROMIUM" \
+exec "$CHROMIUM" \
     --kiosk \
     --ozone-platform=x11 \
     --autoplay-policy=no-user-gesture-required \
@@ -119,15 +124,53 @@ exec cage -- "$CHROMIUM" \
     --app=http://127.0.0.1:5555/splash
 ```
 
-`--ozone-platform=x11` is deliberate. On current Raspberry Pi OS, Chromium's newer native-Wayland mode mis-sizes the page on the Pi: the splash shows up tiny in the top-left corner with the rest of the screen black. Running Chromium in X11 mode, through the `xwayland` you installed in step 2, fills the screen correctly. Cage is still the Wayland compositor; only the browser inside it uses X11.
-
 Make it runnable:
 
 ```
 chmod +x /home/pi/kiosk.sh
 ```
 
-Now tell the Pi to log in automatically and run that script. Open the settings tool:
+`--ozone-platform=x11` is deliberate. On current Raspberry Pi OS, Chromium's newer native-Wayland mode mis-sizes the page on the Pi: the splash shows up tiny in the top-left corner with the rest of the screen black. Running Chromium in X11 mode, through the `xwayland` you installed in step 2, fills the screen correctly. labwc is still the Wayland compositor; only the browser inside it uses X11.
+
+### 5b. Tell labwc what to run
+
+Create labwc's config folder and its two files:
+
+```
+mkdir -p /home/pi/.config/labwc
+```
+
+First, `autostart`, which labwc runs when it starts:
+
+```
+nano /home/pi/.config/labwc/autostart
+```
+
+```
+/home/pi/kiosk.sh &
+sleep 1 && wtype -M logo -k h -m logo &
+```
+
+Then `rc.xml`, which defines a key combination that hides the pointer:
+
+```
+nano /home/pi/.config/labwc/rc.xml
+```
+
+```
+<?xml version="1.0"?>
+<labwc_config>
+  <keyboard>
+    <keybind key="W-h">
+      <action name="HideCursor"/>
+    </keybind>
+  </keyboard>
+</labwc_config>
+```
+
+labwc has no "hide the cursor" setting you can switch on directly, but it does have a `HideCursor` action you can bind to a key. The `rc.xml` binds it to Super+H, and the second `autostart` line presses that combination for you a second after labwc starts (that is all `wtype` does). The phantom pointer that the TV's HDMI connection creates then disappears.
+
+### 5c. Start labwc automatically on boot
 
 ```
 sudo raspi-config
@@ -135,7 +178,7 @@ sudo raspi-config
 
 Go to `System Options` > `Boot / Auto Login` > **`Console Autologin`**, then choose `Finish` (say no to rebooting for now).
 
-Finally, open your login file:
+Open your login file:
 
 ```
 nano /home/pi/.bash_profile
@@ -145,13 +188,13 @@ Add these lines at the bottom, then save and exit:
 
 ```
 if [ "$(tty)" = "/dev/tty1" ] && [ -z "$WAYLAND_DISPLAY" ]; then
-    exec /home/pi/kiosk.sh
+    exec labwc
 fi
 ```
 
-This starts the kiosk only on the TV. If you SSH in later, you still get a normal command prompt.
+This logs in on the TV and starts labwc, which runs the `autostart` file you just wrote. If you SSH in later, you still get a normal command prompt.
 
-A note on splash size: if the overlays (logo, QR code, up-next box) look too big or too small for your TV, you can scale them without changing the video size. Add `?scale=1.5` to the end of the `--app=` URL (try numbers between `1` and `2`), or set it later in PiKaraoke's Settings.
+A note on splash size: if the overlays (logo, QR code, up-next box) look too big or too small for your TV, you can scale them without changing the video size. Add `?scale=1.5` to the end of the `--app=` URL in `kiosk.sh` (try numbers between `1` and `2`), or set it later in PiKaraoke's Settings.
 
 ## 6. First boot
 
@@ -171,7 +214,8 @@ Then search for a song and play it. Audio plays through HDMI by default.
 ## Troubleshooting
 
 - **Splash appears tiny in the top-left corner, rest of the screen black.** Chromium is running in native-Wayland mode. Check that the launch line in `kiosk.sh` says `--ozone-platform=x11` (not `wayland`), and that XWayland is installed: `sudo apt-get install -y xwayland`.
-- **Black screen, no splash.** To see Chromium's own errors, add `> /home/pi/kiosk.log 2>&1` to the very end of the command in `kiosk.sh` (after the `--app=` line), reboot, then SSH in and run `cat /home/pi/kiosk.log`. If the log mentions permissions, run `groups pi` and make sure `video`, `render`, `input` and `tty` are listed.
+- **The mouse pointer is still visible.** Make sure `wtype` is installed and that `~/.config/labwc/rc.xml` contains the Super+H keybind. If it still shows, the keypress may be firing before the screen is ready: edit `~/.config/labwc/autostart` and change `sleep 1` to `sleep 3`.
+- **Black screen, no splash.** To see Chromium's own errors, add `> /home/pi/kiosk.log 2>&1` to the end of the `--app=` line in `kiosk.sh`, reboot, then SSH in and run `cat /home/pi/kiosk.log`. If the log mentions permissions, run `groups pi` and make sure `video`, `render`, `input` and `tty` are listed.
 - **"Unable to connect" on the TV.** PiKaraoke has not started. Check it with `sudo systemctl status pikaraoke`.
 - **Search works but songs will not download.** Run `sudo systemctl daemon-reload`, then `sudo systemctl restart pikaraoke`.
 - **The first song shows a Confirm button nobody can press.** The `--autoplay-policy=no-user-gesture-required` line in `kiosk.sh` is missing or mistyped.
