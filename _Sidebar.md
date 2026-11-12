@@ -10,7 +10,7 @@
 
 **Advanced Installation**
 
-- [Raspberry Pi OS Lite](Rpi-OS-Lite-Installation)
+- [Raspberry Pi OS Lite Kiosk](Rpi-OS-Lite-Kiosk)
 - [FullPageOS kiosk](FullPageOS-kiosk)
 - [labwc kiosk](labwc-kiosk)
 - [Android via Termux](Android-via-Termux)
