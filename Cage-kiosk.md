@@ -150,8 +150,6 @@ fi
 
 This starts the kiosk only on the TV. If you SSH in later, you still get a normal command prompt.
 
-A note on `?scale=2` in the script: it makes the splash text and QR code bigger or smaller without changing the video size. On a big TV, try a number between `1.5` and `2`. You can also change it later in PiKaraoke's Settings.
-
 ## 6. First boot
 
 ```
