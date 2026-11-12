@@ -32,13 +32,13 @@ Paste this in. It updates the Pi, installs the kiosk software, and reboots:
 
 ```
 sudo apt-get update && sudo apt-get full-upgrade -y
-sudo apt-get install -y cage
+sudo apt-get install -y cage xwayland
 sudo apt-get install -y chromium-browser || sudo apt-get install -y chromium
 sudo usermod -aG input,tty pi
 sudo reboot
 ```
 
-`cage` fills the whole TV screen with a single app; Chromium is the browser it shows. The browser's package is named `chromium-browser` on some Raspberry Pi OS versions and just `chromium` on others, so the second line installs whichever one your Pi has. (Nothing to choose; it sorts itself out.)
+`cage` fills the whole TV screen with a single app; Chromium is the browser it shows, and `xwayland` lets Chromium draw reliably on the Pi (explained in step 5). The browser's package is named `chromium-browser` on some Raspberry Pi OS versions and just `chromium` on others, so that line installs whichever one your Pi has. (Nothing to choose; it sorts itself out.)
 
 Wait a minute for the reboot, then SSH back in.
 
@@ -111,14 +111,15 @@ CHROMIUM=$(command -v chromium-browser || command -v chromium)
 
 exec cage -- "$CHROMIUM" \
     --kiosk \
-    --ozone-platform=wayland \
-    --enable-features=UseOzonePlatform \
+    --ozone-platform=x11 \
     --autoplay-policy=no-user-gesture-required \
     --disable-session-crashed-bubble \
     --disable-infobars \
     --disable-dev-shm-usage \
     --app=http://127.0.0.1:5555/splash
 ```
+
+`--ozone-platform=x11` is deliberate. On current Raspberry Pi OS, Chromium's newer native-Wayland mode mis-sizes the page on the Pi: the splash shows up tiny in the top-left corner with the rest of the screen black. Running Chromium in X11 mode, through the `xwayland` you installed in step 2, fills the screen correctly. Cage is still the Wayland compositor; only the browser inside it uses X11.
 
 Make it runnable:
 
@@ -150,6 +151,8 @@ fi
 
 This starts the kiosk only on the TV. If you SSH in later, you still get a normal command prompt.
 
+A note on splash size: if the overlays (logo, QR code, up-next box) look too big or too small for your TV, you can scale them without changing the video size. Add `?scale=1.5` to the end of the `--app=` URL (try numbers between `1` and `2`), or set it later in PiKaraoke's Settings.
+
 ## 6. First boot
 
 ```
@@ -167,7 +170,8 @@ Then search for a song and play it. Audio plays through HDMI by default.
 
 ## Troubleshooting
 
-- **Black screen, no splash.** SSH in and run `/home/pi/kiosk.sh` by hand to see the error. If it mentions permissions, run `groups pi` and make sure `video`, `render`, `input` and `tty` are listed.
+- **Splash appears tiny in the top-left corner, rest of the screen black.** Chromium is running in native-Wayland mode. Check that the launch line in `kiosk.sh` says `--ozone-platform=x11` (not `wayland`), and that XWayland is installed: `sudo apt-get install -y xwayland`.
+- **Black screen, no splash.** To see Chromium's own errors, add `> /home/pi/kiosk.log 2>&1` to the very end of the command in `kiosk.sh` (after the `--app=` line), reboot, then SSH in and run `cat /home/pi/kiosk.log`. If the log mentions permissions, run `groups pi` and make sure `video`, `render`, `input` and `tty` are listed.
 - **"Unable to connect" on the TV.** PiKaraoke has not started. Check it with `sudo systemctl status pikaraoke`.
 - **Search works but songs will not download.** Run `sudo systemctl daemon-reload`, then `sudo systemctl restart pikaraoke`.
 - **The first song shows a Confirm button nobody can press.** The `--autoplay-policy=no-user-gesture-required` line in `kiosk.sh` is missing or mistyped.
